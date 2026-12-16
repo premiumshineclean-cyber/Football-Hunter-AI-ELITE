@@ -1,0 +1,4 @@
+{"get":"fixtures/lineups","errors":[],"results":1,"response":[
+ {"team":{"id":42,"name":"Arsenal"},"formation":"4-3-3",
+  "startXI":[{"player":{"id":1,"name":"D. Raya","number":22,"pos":"G"}},{"player":{"id":2,"name":"W. Saliba","number":2,"pos":"D"}}],
+  "substitutes":[{"player":{"id":3,"name":"K. Havertz","number":29,"pos":"F"}}]}]}

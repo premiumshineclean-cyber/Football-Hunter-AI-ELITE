@@ -1,14 +1,16 @@
-"""Bet log (CSV) with closing-line value, profit, ROI and a t-test on CLV.
+"""Bet log with closing line value (CLV), ROI and a significance check.
 
-The log is a plain CSV (default football/data/bets.csv) so it can be opened in a spreadsheet.
-CLV uses the app's definition: odds_taken * p_close - 1, where p_close is the de-margined closing price.
+The log is a CSV with the schema from the betting guide:
+bet_id,date,league,match,market,selection,strategy,odds_taken,bookmaker,p_fair,p_model,p_final,
+edge_pct,score_100,stake_pct,stake,odds_close_novig,clv_pct,result,profit
 
-CLI:
     python -m tools.bet_tracker add --match "Arsenal v Chelsea" --market 1X2 --selection home \
         --odds 2.25 --stake 20 --p-final 0.47 --strategy value
     python -m tools.bet_tracker close 1 --close-odds 2.10 3.50 3.60 --pick 0
-    python -m tools.bet_tracker settle 1 win
+    python -m tools.bet_tracker settle 1 win          # win | loss | push | half_win | half_loss
     python -m tools.bet_tracker report
+
+CLV is the main health metric: results are noisy for hundreds of bets, CLV is not.
 """
 
 from __future__ import annotations
@@ -16,266 +18,239 @@ from __future__ import annotations
 import argparse
 import csv
 import math
-import os
-import statistics
-import tempfile
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import odds as O
+try:
+    from . import odds as O
+except ImportError:
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from tools import odds as O
 
 FIELDS = [
-    "id",
-    "placed_at",
+    "bet_id",
+    "date",
+    "league",
     "match",
     "market",
     "selection",
-    "odds",
-    "stake",
-    "p_final",
     "strategy",
-    "close_odds",
-    "close_pick",
-    "p_close",
-    "clv",
+    "odds_taken",
+    "bookmaker",
+    "p_fair",
+    "p_model",
+    "p_final",
+    "edge_pct",
+    "score_100",
+    "stake_pct",
+    "stake",
+    "odds_close_novig",
+    "clv_pct",
     "result",
     "profit",
-    "settled_at",
 ]
-RESULTS = {"win", "loss", "push", "void", "half_win", "half_loss"}
-_FLOATS = {"odds", "stake", "p_final", "p_close", "clv", "profit"}
+ROOT = Path(__file__).resolve().parent.parent  # the football/ folder
+DEFAULT_LOG = ROOT / "data" / "bets.csv"
+RESULT_MULT = {
+    "win": 1.0,
+    "half_win": 0.5,
+    "push": 0.0,
+    "half_loss": -0.5,
+    "loss": -1.0,
+}
 
 
-def default_log() -> Path:
-    from football._paths import football_dir  # local import: works in both run modes
-
-    return football_dir() / "data" / "bets.csv"
-
-
-def _parse(row: dict) -> dict:
-    out: dict = dict(row)
-    out["id"] = int(row["id"])
-    for k in _FLOATS:
-        out[k] = float(row[k]) if row.get(k) not in (None, "") else None
-    out["close_odds"] = (
-        [float(x) for x in row["close_odds"].split()] if row.get("close_odds") else None
-    )
-    out["close_pick"] = (
-        int(row["close_pick"]) if row.get("close_pick") not in (None, "") else None
-    )
-    return out
-
-
-def _format(row: dict) -> dict:
-    out = {k: row.get(k) for k in FIELDS}
-    if isinstance(out["close_odds"], list):
-        out["close_odds"] = " ".join(f"{x:g}" for x in out["close_odds"])
-    return {k: "" if v is None else v for k, v in out.items()}
-
-
-def read(path: str | Path | None = None) -> list[dict]:
-    p = Path(path) if path else default_log()
-    if not p.exists():
+def read(log: Path) -> list[dict]:
+    if not log.exists():
         return []
-    with p.open(newline="", encoding="utf-8") as fh:
-        return [_parse(r) for r in csv.DictReader(fh)]
+    with log.open(newline="") as f:
+        return list(csv.DictReader(f))
 
 
-def write(path: str | Path, rows: list[dict]) -> None:
-    p = Path(path)
-    p.parent.mkdir(parents=True, exist_ok=True)
-    fd, tmp = tempfile.mkstemp(dir=p.parent, prefix=".bets-")
-    try:
-        with os.fdopen(fd, "w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=FIELDS)
-            w.writeheader()
-            w.writerows(_format(r) for r in rows)
-        os.replace(tmp, p)
-    except BaseException:
-        Path(tmp).unlink(missing_ok=True)
-        raise
+def write(log: Path, rows: list[dict]) -> None:
+    log.parent.mkdir(parents=True, exist_ok=True)
+    with log.open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=FIELDS)
+        w.writeheader()
+        w.writerows(rows)
+
+
+def add(log: Path, **kw) -> dict:
+    rows = read(log)
+    nid = max((int(r["bet_id"]) for r in rows), default=0) + 1
+    odds = float(kw["odds"])
+    p = kw.get("p_final")
+    row = {k: "" for k in FIELDS}
+    row.update(
+        {
+            "bet_id": nid,
+            "date": kw.get("date") or datetime.now(timezone.utc).date().isoformat(),
+            "league": kw.get("league", ""),
+            "match": kw["match"],
+            "market": kw["market"],
+            "selection": kw["selection"],
+            "strategy": kw.get("strategy", ""),
+            "odds_taken": odds,
+            "bookmaker": kw.get("bookmaker", ""),
+            "p_fair": kw.get("p_fair", ""),
+            "p_model": kw.get("p_model", ""),
+            "p_final": p if p is not None else "",
+            "edge_pct": round(100 * O.ev(odds, float(p)), 2) if p is not None else "",
+            "score_100": kw.get("score", ""),
+            "stake": float(kw["stake"]),
+            "stake_pct": round(100 * float(kw["stake"]) / float(kw["bankroll"]), 3)
+            if kw.get("bankroll")
+            else "",
+        }
+    )
+    rows.append(row)
+    write(log, rows)
+    return row
 
 
 def _find(rows: list[dict], bet_id: int) -> dict:
     for r in rows:
-        if r["id"] == bet_id:
+        if int(r["bet_id"]) == bet_id:
             return r
-    raise KeyError(f"no bet with id {bet_id}")
-
-
-def add(
-    path: str | Path,
-    *,
-    match: str,
-    market: str,
-    selection: str,
-    odds: float,
-    stake: float,
-    p_final: float | None = None,
-    strategy: str = "manual",
-) -> int:
-    if odds <= 1 or stake <= 0:
-        raise ValueError("odds must be > 1 and stake > 0")
-    if p_final is not None and not 0 < p_final < 1:
-        raise ValueError("p_final must be in (0, 1)")
-    rows = read(path)
-    bet_id = max((r["id"] for r in rows), default=0) + 1
-    rows.append(
-        {
-            "id": bet_id,
-            "placed_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "match": match,
-            "market": market,
-            "selection": selection,
-            "odds": float(odds),
-            "stake": float(stake),
-            "p_final": p_final,
-            "strategy": strategy or "manual",
-        }
-    )
-    write(path, rows)
-    return bet_id
+    raise SystemExit(f"bet {bet_id} not found")
 
 
 def close(
-    path: str | Path,
-    bet_id: int,
-    close_odds: list[float],
-    pick: int,
-    method: str = "power",
-) -> float:
-    """Record the closing market (all outcomes) and the CLV of the bet; returns the CLV."""
-    rows = read(path)
+    log: Path, bet_id: int, close_odds: list[float], pick: int, method: str = "shin"
+) -> dict:
+    """Record the closing price: give every outcome's closing odds at a sharp book, and which one you bet."""
+    rows = read(log)
     r = _find(rows, bet_id)
-    if not 0 <= pick < len(close_odds):
-        raise ValueError("pick must index into close_odds")
-    p_close = O.devig(close_odds, method)[pick]
-    r.update(
-        close_odds=[float(x) for x in close_odds],
-        close_pick=pick,
-        p_close=round(p_close, 6),
-        clv=round(O.clv_from_fair_probability(r["odds"], p_close), 6),
-    )
-    write(path, rows)
-    return r["clv"]
+    fair = O.devig(close_odds, method)[pick]
+    r["odds_close_novig"] = round(1 / fair, 4)
+    r["clv_pct"] = round(100 * O.clv(float(r["odds_taken"]), fair), 2)
+    write(log, rows)
+    return r
 
 
-def settle(path: str | Path, bet_id: int, result: str) -> float:
-    result = result.lower().replace("-", "_")
-    if result not in RESULTS:
-        raise ValueError(f"result must be one of {sorted(RESULTS)}")
-    rows = read(path)
+def settle(log: Path, bet_id: int, result: str) -> dict:
+    if result not in RESULT_MULT:
+        raise SystemExit(f"result must be one of {sorted(RESULT_MULT)}")
+    rows = read(log)
     r = _find(rows, bet_id)
-    win = r["stake"] * (r["odds"] - 1)
-    profit = {
-        "win": win,
-        "loss": -r["stake"],
-        "push": 0.0,
-        "void": 0.0,
-        "half_win": win / 2,
-        "half_loss": -r["stake"] / 2,
-    }[result]
-    r.update(
-        result=result,
-        profit=round(profit, 2),
-        settled_at=datetime.now(timezone.utc).isoformat(timespec="seconds"),
-    )
-    write(path, rows)
-    return r["profit"]
-
-
-def _t_stat(values: list[float]) -> float | None:
-    if len(values) < 2:
-        return None
-    sd = statistics.stdev(values)
-    return None if sd == 0 else statistics.fmean(values) / (sd / math.sqrt(len(values)))
-
-
-def _summary(rows: list[dict]) -> dict:
-    settled = [r for r in rows if r.get("result")]
-    staked = sum(r["stake"] for r in settled if r["result"] != "void")
-    profit = round(sum(r["profit"] or 0.0 for r in settled), 2)
-    clvs = [r["clv"] for r in rows if r.get("clv") is not None]
-    wins = sum(r["result"] in ("win", "half_win") for r in settled)
-    return {
-        "n": len(rows),
-        "settled": len(settled),
-        "open": len(rows) - len(settled),
-        "staked": round(staked, 2),
-        "profit": profit,
-        "roi": round(profit / staked, 4) if staked else None,
-        "win_rate": round(wins / len(settled), 4) if settled else None,
-        "clv_n": len(clvs),
-        "clv_mean": round(statistics.fmean(clvs), 4) if clvs else None,
-        "clv_beat_rate": round(sum(c > 0 for c in clvs) / len(clvs), 4)
-        if clvs
-        else None,
-        "clv_t": None if (t := _t_stat(clvs)) is None else round(t, 3),
-    }
+    m = RESULT_MULT[result]
+    s, o = float(r["stake"]), float(r["odds_taken"])
+    r["result"] = result
+    r["profit"] = round(s * m * (o - 1) if m > 0 else s * m, 2)
+    write(log, rows)
+    return r
 
 
 def report(rows: list[dict]) -> dict:
-    """Totals plus a breakdown by strategy. CLV is the early, low-noise signal of skill; profit is noisy."""
-    total = _summary(rows)
-    by: dict[str, list[dict]] = {}
-    for r in rows:
-        by.setdefault(r.get("strategy") or "manual", []).append(r)
-    total = {"bets": total.pop("n"), **total}
-    total["by_strategy"] = {k: _summary(v) for k, v in sorted(by.items())}
-    return total
-
-
-def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(description="Bet log with CLV and ROI")
-    ap.add_argument("--log", help="CSV path (default football/data/bets.csv)")
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    a_ = sub.add_parser("add")
-    a_.add_argument("--match", required=True)
-    a_.add_argument("--market", required=True)
-    a_.add_argument("--selection", required=True)
-    a_.add_argument("--odds", type=float, required=True)
-    a_.add_argument("--stake", type=float, required=True)
-    a_.add_argument("--p-final", type=float)
-    a_.add_argument("--strategy", default="manual")
-    c = sub.add_parser("close")
-    c.add_argument("id", type=int)
-    c.add_argument("--close-odds", type=float, nargs="+", required=True)
-    c.add_argument("--pick", type=int, required=True)
-    s = sub.add_parser("settle")
-    s.add_argument("id", type=int)
-    s.add_argument("result", choices=sorted(RESULTS))
-    sub.add_parser("report")
-    a = ap.parse_args(argv)
-    log = Path(a.log) if a.log else default_log()
-    if a.cmd == "add":
-        print(
-            "bet",
-            add(
-                log,
-                match=a.match,
-                market=a.market,
-                selection=a.selection,
-                odds=a.odds,
-                stake=a.stake,
-                p_final=a.p_final,
-                strategy=a.strategy,
-            ),
-            "added",
+    settled = [r for r in rows if r["result"]]
+    clvs = [float(r["clv_pct"]) for r in rows if r["clv_pct"] not in ("", None)]
+    staked = sum(float(r["stake"]) for r in settled)
+    profit = sum(float(r["profit"]) for r in settled)
+    out = {
+        "bets": len(rows),
+        "settled": len(settled),
+        "staked": round(staked, 2),
+        "profit": round(profit, 2),
+        "roi_pct": round(100 * profit / staked, 2) if staked else None,
+        "clv_n": len(clvs),
+        "clv_avg_pct": round(sum(clvs) / len(clvs), 2) if clvs else None,
+        "clv_beat_rate": round(sum(c > 0 for c in clvs) / len(clvs), 3)
+        if clvs
+        else None,
+    }
+    # t-statistic of per-bet return; |t| > 2 is the first sign the result is not luck
+    rets = [
+        float(r["profit"]) / float(r["stake"]) for r in settled if float(r["stake"]) > 0
+    ]
+    if len(rets) > 1:
+        mu = sum(rets) / len(rets)
+        sd = math.sqrt(sum((x - mu) ** 2 for x in rets) / (len(rets) - 1))
+        out["t_stat"] = round(mu / (sd / math.sqrt(len(rets))), 2) if sd > 0 else None
+    by = {}
+    for r in settled:
+        k = r["strategy"] or "-"
+        b = by.setdefault(k, {"n": 0, "staked": 0.0, "profit": 0.0})
+        b["n"] += 1
+        b["staked"] += float(r["stake"])
+        b["profit"] += float(r["profit"])
+    out["by_strategy"] = {
+        k: {
+            **v,
+            "roi_pct": round(100 * v["profit"] / v["staked"], 2)
+            if v["staked"]
+            else None,
+        }
+        for k, v in by.items()
+    }
+    if out["settled"] < 300:
+        out["note"] = (
+            "Fewer than 300 settled bets: judge the method by CLV, not by ROI."
         )
-    elif a.cmd == "close":
-        print(f"CLV {close(log, a.id, a.close_odds, a.pick):+.2%}")
-    elif a.cmd == "settle":
-        print(f"profit {settle(log, a.id, a.result):+.2f}")
+    return out
+
+
+def _cli() -> None:
+    ap = argparse.ArgumentParser(
+        prog="bet_tracker",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    ap.add_argument("--log", type=Path, default=DEFAULT_LOG)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    a = sub.add_parser("add")
+    for f in ("match", "market", "selection"):
+        a.add_argument(f"--{f}", required=True)
+    a.add_argument("--odds", type=float, required=True)
+    a.add_argument("--stake", type=float, required=True)
+    for f in ("league", "strategy", "bookmaker", "date"):
+        a.add_argument(f"--{f}", default="")
+    for f in ("p-final", "p-fair", "p-model", "bankroll", "score"):
+        a.add_argument(f"--{f}", type=float)
+    c = sub.add_parser("close")
+    c.add_argument("bet_id", type=int)
+    c.add_argument("--close-odds", type=float, nargs="+", required=True)
+    c.add_argument(
+        "--pick",
+        type=int,
+        required=True,
+        help="index of your selection in --close-odds",
+    )
+    s = sub.add_parser("settle")
+    s.add_argument("bet_id", type=int)
+    s.add_argument("result")
+    sub.add_parser("report")
+    x = ap.parse_args()
+    if x.cmd == "add":
+        r = add(
+            x.log,
+            match=x.match,
+            market=x.market,
+            selection=x.selection,
+            odds=x.odds,
+            stake=x.stake,
+            league=x.league,
+            strategy=x.strategy,
+            bookmaker=x.bookmaker,
+            date=x.date,
+            p_final=x.p_final,
+            p_fair=x.p_fair,
+            p_model=x.p_model,
+            bankroll=x.bankroll,
+            score=x.score,
+        )
+        print(f"added bet {r['bet_id']}")
+    elif x.cmd == "close":
+        r = close(x.log, x.bet_id, x.close_odds, x.pick)
+        print(f"bet {r['bet_id']}: CLV {r['clv_pct']}%")
+    elif x.cmd == "settle":
+        r = settle(x.log, x.bet_id, x.result)
+        print(f"bet {r['bet_id']}: {r['result']} {r['profit']}")
     else:
-        rep = report(read(log))
-        for k, v in rep.items():
-            if k != "by_strategy":
-                print(f"{k:>14}: {v}")
-        for name, sm in rep["by_strategy"].items():
-            print(
-                f"  [{name}] n={sm['n']} profit={sm['profit']} roi={sm['roi']} clv_mean={sm['clv_mean']}"
-            )
+        import json
+
+        print(json.dumps(report(read(x.log)), indent=1, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    main()
+    _cli()

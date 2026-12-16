@@ -1,0 +1,8 @@
+[{"id":"ev1","sport_key":"soccer_epl","commence_time":"2026-12-13T15:00:00Z","home_team":"Arsenal","away_team":"Chelsea",
+  "bookmakers":[
+   {"key":"pinnacle","title":"Pinnacle","markets":[
+     {"key":"h2h","outcomes":[{"name":"Arsenal","price":1.72},{"name":"Chelsea","price":4.9},{"name":"Draw","price":4.05}]},
+     {"key":"totals","outcomes":[{"name":"Over","price":1.83,"point":2.5},{"name":"Under","price":2.05,"point":2.5}]}]},
+   {"key":"unibet","title":"Unibet","markets":[
+     {"key":"h2h","outcomes":[{"name":"Arsenal","price":1.70},{"name":"Chelsea","price":4.8},{"name":"Draw","price":3.9}]},
+     {"key":"totals","outcomes":[{"name":"Over","price":1.5,"point":1.5},{"name":"Under","price":2.6,"point":1.5}]}]}]}]

@@ -1,17 +1,27 @@
 {
-  "_comment": "Public RSS feeds only. Add or remove feeds freely; the watchlist is matched case-insensitively on whole words.",
+  "_note": "Public RSS feeds only. Add your clubs' official news feeds and reliable journalists' public feeds. Check each URL opens in a browser first.",
+  "watchlist": [
+    "Arsenal",
+    "Chelsea",
+    "Liverpool",
+    "Manchester City",
+    "Manchester United",
+    "Tottenham",
+    "Newcastle",
+    "Aston Villa"
+  ],
   "feeds": [
     {
       "name": "BBC Sport Football",
       "url": "https://feeds.bbci.co.uk/sport/football/rss.xml"
     },
     {
-      "name": "BBC Premier League",
-      "url": "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
-    },
-    {
       "name": "The Guardian Football",
       "url": "https://www.theguardian.com/football/rss"
+    },
+    {
+      "name": "BBC Premier League",
+      "url": "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
     },
     {
       "name": "Sky Sports Football",
@@ -61,42 +71,6 @@
       "name": "The Guardian Team News",
       "url": "https://www.theguardian.com/football/team-news/rss"
     }
-  ],
-  "watchlist": [
-    "Arsenal",
-    "Aston Villa",
-    "Bournemouth",
-    "Brentford",
-    "Brighton",
-    "Chelsea",
-    "Crystal Palace",
-    "Everton",
-    "Fulham",
-    "Liverpool",
-    "Manchester City",
-    "Man City",
-    "Manchester United",
-    "Man United",
-    "Newcastle",
-    "Nottingham Forest",
-    "Tottenham",
-    "Spurs",
-    "West Ham",
-    "Wolves",
-    "Real Madrid",
-    "Barcelona",
-    "Atletico Madrid",
-    "Bayern Munich",
-    "Borussia Dortmund",
-    "Bayer Leverkusen",
-    "Inter Milan",
-    "AC Milan",
-    "Juventus",
-    "Napoli",
-    "PSG",
-    "Paris Saint-Germain",
-    "Benfica",
-    "Porto"
   ],
   "lineup_window_min": 75
 }

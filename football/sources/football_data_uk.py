@@ -1,226 +1,185 @@
-"""football-data.co.uk season files as pandas tables (research side).
+"""football-data.co.uk: historical results with bookmaker odds, and upcoming fixtures (no key).
 
-One layer with the app: the season code, the kick-off parser, the URL and the disk cache all come from
-``football_hunter.data.football_data_uk`` and ``football.sources._http``; nothing is re-implemented here.
+    season file   https://www.football-data.co.uk/mmz4281/<season>/<league>.csv   (season "2526")
+    fixtures      https://www.football-data.co.uk/fixtures.csv
 
-Columns added by ``standardise`` (original columns are kept):
-    div, season, date (UK-local calendar day, naive), kickoff_utc (NaT when the file has no time),
-    home, away, home_key, away_key, fthg, ftag, finished,
-    pin_h/d/a, pin_close_h/d/a, pin_over/under, pin_close_over/under (Pinnacle),
-    avg_h/d/a, max_h/d/a, avg_over/under, max_over/under
+Odds columns differ between seasons and files, so each market is read from the first source that
+has every outcome of that row (one book per row, never mixed):
+
+    1X2 (bet price)   AvgH/D/A  ->  BbAvH/D/A  ->  B365H/D/A  ->  PSH/D/A
+    O/U 2.5           Avg>2.5/Avg<2.5  ->  BbAv>2.5/BbAv<2.5  ->  B365>2.5/B365<2.5
+    closing 1X2       AvgCH/D/A  ->  PSCH/D/A  ->  B365CH/D/A          (CLV analysis only)
+    closing O/U 2.5   AvgC>2.5/AvgC<2.5  ->  PC>2.5/PC<2.5  ->  B365C>2.5/B365C<2.5
+
+The non-closing columns are the prices football-data collects before kick-off (Friday afternoon
+for weekend games, Tuesday for midweek). Closing columns are kept in ``close_*`` and must never
+be used as the price a bet was struck at.
+
+Cache: a finished season never expires; the current season refreshes after 12 h and
+``fixtures.csv`` after 30 min. One request per second at most.
 """
-
 from __future__ import annotations
 
-import argparse
 import io
-from collections.abc import Callable
-from datetime import date, datetime, timezone
+from datetime import date
 
 import pandas as pd
+
 from football_hunter.data import football_data_uk as FD
-from football_hunter.data.teams import canonical_key
 
 from . import _http as H
+from .teams import team_key
 
-NAMESPACE = "football_data_uk"
-
-# research column -> candidate file columns (first present wins)
-PRICE_COLUMNS: dict[str, tuple[str, ...]] = {
-    "pin_h": ("PSH",),
-    "pin_d": ("PSD",),
-    "pin_a": ("PSA",),
-    "pin_close_h": ("PSCH",),
-    "pin_close_d": ("PSCD",),
-    "pin_close_a": ("PSCA",),
-    "pin_over": ("P>2.5",),
-    "pin_under": ("P<2.5",),
-    "pin_close_over": ("PC>2.5",),
-    "pin_close_under": ("PC<2.5",),
-    "avg_h": ("AvgH", "BbAvH"),
-    "avg_d": ("AvgD", "BbAvD"),
-    "avg_a": ("AvgA", "BbAvA"),
-    "max_h": ("MaxH", "BbMxH"),
-    "max_d": ("MaxD", "BbMxD"),
-    "max_a": ("MaxA", "BbMxA"),
-    "avg_over": ("Avg>2.5", "BbAv>2.5"),
-    "avg_under": ("Avg<2.5", "BbAv<2.5"),
-    "max_over": ("Max>2.5", "BbMx>2.5"),
-    "max_under": ("Max<2.5", "BbMx<2.5"),
+BASE = "https://www.football-data.co.uk"
+LEAGUES = {
+    "E0", "E1", "E2", "E3", "EC", "SC0", "SC1", "SC2", "SC3", "D1", "D2", "I1", "I2",
+    "SP1", "SP2", "F1", "F2", "N1", "B1", "P1", "T1", "G1",
 }
+ODDS_1X2 = [("Avg", ("AvgH", "AvgD", "AvgA")), ("BbAv", ("BbAvH", "BbAvD", "BbAvA")),
+            ("B365", ("B365H", "B365D", "B365A")), ("PS", ("PSH", "PSD", "PSA"))]
+ODDS_OU = [("Avg", ("Avg>2.5", "Avg<2.5")), ("BbAv", ("BbAv>2.5", "BbAv<2.5")),
+           ("B365", ("B365>2.5", "B365<2.5"))]
+CLOSE_1X2 = [("AvgC", ("AvgCH", "AvgCD", "AvgCA")), ("PSC", ("PSCH", "PSCD", "PSCA")),
+             ("B365C", ("B365CH", "B365CD", "B365CA"))]
+CLOSE_OU = [("AvgC", ("AvgC>2.5", "AvgC<2.5")), ("PC", ("PC>2.5", "PC<2.5")),
+            ("B365C", ("B365C>2.5", "B365C<2.5"))]
 
-Opener = Callable[..., bytes]
+_cache = H.DiskCache("football_data_uk")
+season_of_date = FD.season_code  # one season code for both loaders (July boundary)
+_limiter = H.RateLimiter(1.0)
 
 
-def season_of_date(day: date) -> str:
-    """Season code such as "2526"; July is the boundary (same function as the app)."""
-    return FD.season_code(day)
+def season_code(start_year: int) -> str:
+    return f"{start_year % 100:02d}{(start_year + 1) % 100:02d}"
 
 
-def season_url(div: str, season: str) -> str:
-    return f"{FD.BASE}/mmz4281/{season}/{div}.csv"
+def season_range(first: str, last: str) -> list[str]:
+    a, b = 2000 + int(first[:2]), 2000 + int(last[:2])
+    return [season_code(y) for y in range(a, b + 1)]
 
 
-def season_bytes(
-    div: str,
-    season: str,
-    opener: Opener | None = None,
-    today: date | None = None,
-    cache: H.DiskCache | None = None,
-) -> bytes:
-    """Raw season CSV. Finished seasons are served from / stored in the shared disk cache;
-    the current season is always downloaded (it changes every match day)."""
-    url = season_url(div, season)
-    finished = FD._season_finished(season, today)
-    store = (cache or H.DiskCache(NAMESPACE)) if finished else None
-    if store is not None:
-        body = store.get(url)
-        if body:
-            return body
-    body = (opener or H.fetch_bytes)(url)
-    if not body or b"," not in body[:500]:
-        raise ValueError(f"{url}: not a CSV file")
-    if store is not None:
-        store.set(url, body)
+def season_finished(season: str, today: date | None = None) -> bool:
+    """A season's file stops changing after its summer (1 August of its end year)."""
+    end_year = 2000 + int(season[2:])
+    return (today or date.today()) >= date(end_year, 8, 1)
+
+
+def season_bytes(league: str, season: str, opener=None, today: date | None = None,
+                 cache: H.DiskCache | None = None) -> bytes:
+    if league not in LEAGUES:
+        raise ValueError(f"unknown league {league!r}")
+    ttl = None if season_finished(season, today) else 12 * 3600
+    body, _ = H.fetch(f"{BASE}/mmz4281/{season}/{league}.csv", cache=cache or _cache, ttl=ttl,
+                      limiter=_limiter, opener=opener)
     return body
 
 
-def _kickoff(date_text, time_text) -> pd.Timestamp:
-    if not isinstance(date_text, str) or not date_text.strip():
-        return pd.NaT
-    t = time_text if isinstance(time_text, str) and time_text.strip() else None
-    try:
-        k = FD.parse_kickoff(date_text, t, default_time=None)
-    except ValueError:
-        return pd.NaT
-    return pd.Timestamp(k) if k is not None else pd.NaT
+def fixtures_bytes(opener=None) -> bytes:
+    body, _ = H.fetch(f"{BASE}/fixtures.csv", cache=_cache, ttl=1800, limiter=_limiter, opener=opener)
+    return body
 
 
-def _day(date_text) -> pd.Timestamp:
-    if not isinstance(date_text, str):
-        return pd.NaT
-    for fmt in ("%d/%m/%Y", "%d/%m/%y", "%Y-%m-%d"):
-        ts = pd.to_datetime(date_text.strip(), format=fmt, errors="coerce")
-        if not pd.isna(ts):
-            return ts
-    return pd.NaT
+def read_csv(body: bytes) -> pd.DataFrame:
+    text = body.decode("utf-8-sig", errors="replace")
+    df = pd.read_csv(io.StringIO(text), dtype=str, on_bad_lines="skip")
+    df.columns = [c.strip() for c in df.columns]
+    df = df.dropna(how="all")
+    return df[df.get("HomeTeam", pd.Series(dtype=str)).notna()] if "HomeTeam" in df else df.iloc[0:0]
 
 
-def standardise(
-    df: pd.DataFrame, div: str | None = None, season: str | None = None
-) -> pd.DataFrame:
-    """Add the research columns listed in the module docstring; never guesses a missing kick-off time."""
-    out = df.copy()
-    times = (
-        out["Time"]
-        if "Time" in out.columns
-        else pd.Series([None] * len(out), index=out.index)
-    )
-    dates = (
-        out["Date"]
-        if "Date" in out.columns
-        else pd.Series([None] * len(out), index=out.index)
-    )
-    out["kickoff_utc"] = pd.to_datetime(
-        pd.Series(
-            [_kickoff(d, t) for d, t in zip(dates, times)],
-            index=out.index,
-            dtype="object",
-        ),
-        utc=True,
-    )
-    out["date"] = pd.to_datetime(
-        pd.Series([_day(d) for d in dates], index=out.index, dtype="object")
-    )
-    if div is not None or "div" not in out.columns:
-        out["div"] = div if div is not None else out.get("Div")
-    if season is not None:
-        out["season"] = season
-    home = out.get(
-        "HomeTeam", out.get("Home", pd.Series([""] * len(out), index=out.index))
-    )
-    away = out.get(
-        "AwayTeam", out.get("Away", pd.Series([""] * len(out), index=out.index))
-    )
-    out["home"] = home.fillna("").astype(str).str.strip()
-    out["away"] = away.fillna("").astype(str).str.strip()
-    out["home_key"] = out["home"].map(canonical_key)
-    out["away_key"] = out["away"].map(canonical_key)
-    for name, cols in (("fthg", ("FTHG", "HG")), ("ftag", ("FTAG", "AG"))):
-        col = next((c for c in cols if c in out.columns), None)
-        out[name] = pd.to_numeric(out[col], errors="coerce") if col else float("nan")
-    out["finished"] = out["fthg"].notna() & out["ftag"].notna()
-    for name, cols in PRICE_COLUMNS.items():
-        col = next((c for c in cols if c in out.columns), None)
-        values = (
-            pd.to_numeric(out[col], errors="coerce")
-            if col
-            else pd.Series(float("nan"), index=out.index)
-        )
-        out[name] = values.where(values > 1.0)
+def _num(df: pd.DataFrame, col: str) -> pd.Series:
+    if col not in df:
+        return pd.Series(float("nan"), index=df.index)
+    return pd.to_numeric(df[col], errors="coerce")
+
+
+def _pick(df: pd.DataFrame, chain, names: list[str]) -> pd.DataFrame:
+    """Per row, the first source in ``chain`` with every price present and > 1."""
+    out = pd.DataFrame(float("nan"), index=df.index, columns=names)
+    src = pd.Series("", index=df.index, dtype=object)
+    for label, cols in chain:
+        vals = pd.concat([_num(df, c) for c in cols], axis=1)
+        vals.columns = names
+        ok = (vals > 1).all(axis=1) & (src == "")
+        out.loc[ok] = vals.loc[ok]
+        src.loc[ok] = label
+    out[names[0].rsplit("_", 1)[0] + "_src"] = src
     return out
 
 
-def read_csv_bytes(body: bytes) -> pd.DataFrame:
-    return pd.read_csv(
-        io.BytesIO(body),
-        encoding="utf-8-sig",
-        encoding_errors="replace",
-        on_bad_lines="skip",
-        low_memory=False,
-    )
+def _dates(s: pd.Series) -> pd.Series:
+    d = pd.to_datetime(s, format="%d/%m/%Y", errors="coerce")
+    short = d.isna() & s.notna()
+    d.loc[short] = pd.to_datetime(s[short], format="%d/%m/%y", errors="coerce")
+    return d
 
 
-def load_season(div: str, season: str, **kw) -> pd.DataFrame:
-    return standardise(
-        read_csv_bytes(season_bytes(div, season, **kw)), div=div, season=season
-    )
+def _kickoff_utc(day: pd.Series, hhmm: pd.Series) -> pd.Series:
+    """UK-local date and time to UTC with the app's parser (one parser for both loaders); NaT when the
+    file has no time: never guessed."""
+    def one(d, t):
+        if pd.isna(d) or not isinstance(t, str) or not t.strip():
+            return None
+        try:
+            return FD.parse_kickoff(d.strftime("%d/%m/%Y"), t, default_time=None)
+        except ValueError:
+            return None
+    return pd.to_datetime([one(d, t) for d, t in zip(day, hhmm)], utc=True).to_series(index=day.index)
 
 
-def load_matches(
-    divs: list[str] | str, seasons: list[str] | str, **kw
-) -> tuple[pd.DataFrame, list[str]]:
-    """All requested division x season files in one table; failures are reported, not fatal."""
-    divs = [
-        d.strip()
-        for d in (divs.split(",") if isinstance(divs, str) else divs)
-        if d.strip()
-    ]
-    seasons = [
-        s.strip()
-        for s in (seasons.split(",") if isinstance(seasons, str) else seasons)
-        if s.strip()
-    ]
+def standardise(df: pd.DataFrame, league: str | None = None, season: str | None = None) -> pd.DataFrame:
+    """One tidy row per match. ``finished`` is True when full-time goals are known."""
+    if df.empty:
+        return pd.DataFrame()
+    out = pd.DataFrame(index=df.index)
+    out["league"] = df["Div"].str.strip() if "Div" in df else league
+    if league is not None:
+        out["league"] = out["league"].fillna(league)
+    out["season"] = season
+    out["date"] = _dates(df["Date"].str.strip())
+    out["time"] = df["Time"].str.strip() if "Time" in df else ""
+    out["kickoff_utc"] = _kickoff_utc(out["date"], out["time"])
+    out["home"] = df["HomeTeam"].str.strip()
+    out["away"] = df["AwayTeam"].str.strip()
+    out["home_key"] = out["home"].map(team_key)
+    out["away_key"] = out["away"].map(team_key)
+    out["fthg"] = _num(df, "FTHG")
+    out["ftag"] = _num(df, "FTAG")
+    out["finished"] = out["fthg"].notna() & out["ftag"].notna()
+    out["ftr"] = df["FTR"].str.strip() if "FTR" in df else None
+    out.loc[~out["finished"], "ftr"] = None
+    out = out.join(_pick(df, ODDS_1X2, ["odds_h", "odds_d", "odds_a"]))
+    out = out.join(_pick(df, ODDS_OU, ["ou_over", "ou_under"]))
+    out = out.join(_pick(df, CLOSE_1X2, ["close_h", "close_d", "close_a"]))
+    out = out.join(_pick(df, CLOSE_OU, ["closeou_over", "closeou_under"]))
+    for c in ("PSH", "PSD", "PSA"):
+        out[c.lower()] = _num(df, c)
+    # Pinnacle's own closing prices, kept apart from the close_* fallback chain: closing-line
+    # value is measured against Pinnacle only, never against the market average.
+    for src, col in (("PSCH", "pin_close_h"), ("PSCD", "pin_close_d"), ("PSCA", "pin_close_a"),
+                     ("PC>2.5", "pin_close_over"), ("PC<2.5", "pin_close_under")):
+        v = _num(df, src)
+        out[col] = v.where(v > 1)
+    out = out[out["date"].notna()]
+    return out.sort_values(["date", "time", "home"], kind="stable").reset_index(drop=True)
+
+
+def load_matches(leagues, seasons, finished_only: bool = True, opener=None,
+                 today: date | None = None) -> tuple[pd.DataFrame, list[str]]:
+    """All requested league-seasons in one frame, plus a list of files that could not be read."""
     frames, errors = [], []
-    for div in divs:
-        for season in seasons:
+    for lg in leagues:
+        for s in seasons:
             try:
-                frames.append(load_season(div, season, **kw))
-            except (OSError, ValueError, pd.errors.ParserError) as exc:  # one missing file must not lose the others
-                errors.append(f"{div} {season}: {type(exc).__name__}: {exc}")
-    df = pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
+                frames.append(standardise(read_csv(season_bytes(lg, s, opener, today)), lg, s))
+            except H.SourceError as e:
+                errors.append(f"{lg} {s}: {e}")
+    df = pd.concat([f for f in frames if not f.empty], ignore_index=True) if frames else pd.DataFrame()
+    if finished_only and not df.empty:
+        df = df[df["finished"]].reset_index(drop=True)
     return df, errors
 
 
-def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(
-        description="Load football-data.co.uk season files into one CSV table"
-    )
-    ap.add_argument(
-        "--div", default="E0", help="comma-separated division codes, e.g. E0,SP1"
-    )
-    ap.add_argument(
-        "--seasons",
-        default=season_of_date(datetime.now(timezone.utc).date()),
-        help="comma-separated, e.g. 2425,2526",
-    )
-    ap.add_argument("--out", help="write the standardised table to this CSV")
-    a = ap.parse_args(argv)
-    df, errors = load_matches(a.div, a.seasons)
-    print(f"{len(df)} matches; errors: {errors or 'none'}")
-    if a.out and not df.empty:
-        df.to_csv(a.out, index=False)
-
-
-if __name__ == "__main__":
-    main()
+def load_fixtures(opener=None) -> pd.DataFrame:
+    df = standardise(read_csv(fixtures_bytes(opener)))
+    return df[~df["finished"]].reset_index(drop=True) if not df.empty else df

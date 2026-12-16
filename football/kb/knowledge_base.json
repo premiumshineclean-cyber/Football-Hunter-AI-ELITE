@@ -1,0 +1,2460 @@
+{
+ "about": "Key points from 100 statistical-betting videos, filler removed. q = usefulness 1-5.",
+ "stats": {
+  "videos": 101,
+  "useful_q3plus": 72,
+  "skipped": 13
+ },
+ "rules": [
+  {
+   "rule": "Value half-points by the historical frequency of the exact margin, not linearly.",
+   "topic": "ev",
+   "src": "6mTvAjmF2-A"
+  },
+  {
+   "rule": "Use Pinnacle no-vig probability as the reference; bet the retail side only when its implied probability is below it.",
+   "topic": "ev",
+   "src": "67nLVDcCVHU"
+  },
+  {
+   "rule": "Judge yourself on ROI and CLV, not win rate.",
+   "topic": "ev",
+   "src": "akXoUJAsS1g"
+  },
+  {
+   "rule": "Use sharp-book consensus, not recent form, as the fair price.",
+   "topic": "ev",
+   "src": "akXoUJAsS1g"
+  },
+  {
+   "rule": "Always scan all available books before placing a bet; take the best price.",
+   "topic": "ev",
+   "src": "ANFyrQro5Pw"
+  },
+  {
+   "rule": "Calculate EV before every bet.",
+   "topic": "ev",
+   "src": "hMFqfjG9WII"
+  },
+  {
+   "rule": "Prefer low-margin books: the margin alone can be 2-10% of stake.",
+   "topic": "ev",
+   "src": "hMFqfjG9WII"
+  },
+  {
+   "rule": "Track results in units, not currency.",
+   "topic": "ev",
+   "src": "JiD9dqUYalQ"
+  },
+  {
+   "rule": "Use the sharp closing line to measure whether your bets had positive EV.",
+   "topic": "ev",
+   "src": "okmH849aea4"
+  },
+  {
+   "rule": "Use exchange mid-price or Pinnacle near kick-off as fair price for football.",
+   "topic": "ev",
+   "src": "eY2WLBvv0DE"
+  },
+  {
+   "rule": "Only bet when your price beats the sharp book's no-vig price.",
+   "topic": "ev",
+   "src": "s2ObV2OrJmo"
+  },
+  {
+   "rule": "Use predetermined limits and never chase losses.",
+   "topic": "devig",
+   "src": "Wo3kxzPMzEM"
+  },
+  {
+   "rule": "Treat a soft book that is far from Pinnacle and the rest of the market as mispriced, not Pinnacle.",
+   "topic": "devig",
+   "src": "PR9vChs1pBo"
+  },
+  {
+   "rule": "Compare your price to the no-vig price, never to the raw price of another book.",
+   "topic": "devig",
+   "src": "u86ZiBOIfj8"
+  },
+  {
+   "rule": "Check before every bet that your odds beat Pinnacle's no-vig odds by a margin.",
+   "topic": "devig",
+   "src": "hxZQ6qEEXsg"
+  },
+  {
+   "rule": "Devig the sharp market before comparing any price.",
+   "topic": "devig",
+   "src": "469CZUry9Os"
+  },
+  {
+   "rule": "Measure the overround of each market; high overround markets are harder to beat.",
+   "topic": "devig",
+   "src": "v0m6Y-P67ik"
+  },
+  {
+   "rule": "Require agreement among several sharp books before calling a bet +EV.",
+   "topic": "ev",
+   "src": "hniXs3e9ooI"
+  },
+  {
+   "rule": "Give more weight to sharp prices with high limits and close to kick-off.",
+   "topic": "ev",
+   "src": "hniXs3e9ooI"
+  },
+  {
+   "rule": "Only count an edge if you can quantify it.",
+   "topic": "ev",
+   "src": "CcxbQ58TVms"
+  },
+  {
+   "rule": "Use only public news; acting on confidential tips from team insiders is illegal insider betting.",
+   "topic": "ev",
+   "src": "CcxbQ58TVms"
+  },
+  {
+   "rule": "Identify the market-maker book for each league and use it as the reference.",
+   "topic": "ev",
+   "src": "KpNwHBJikoM"
+  },
+  {
+   "rule": "Bet stale lines at slower books before they update.",
+   "topic": "ev",
+   "src": "KpNwHBJikoM"
+  },
+  {
+   "rule": "Fix the edge first, then the staking.",
+   "topic": "ev",
+   "src": "EQt2sq0_s64"
+  },
+  {
+   "rule": "Use promotions and boosts for +EV but expect limits.",
+   "topic": "ev",
+   "src": "XZvXWVztJoY"
+  },
+  {
+   "rule": "Compute the edge for every bet and size by it.",
+   "topic": "ev",
+   "src": "nN8XR7IlKo4"
+  },
+  {
+   "rule": "Start top-down; move to bottom-up only after a model beats the market in testing.",
+   "topic": "ev",
+   "src": "zD6jrDhhPMw"
+  },
+  {
+   "rule": "Have accounts at several books to catch stale prices.",
+   "topic": "market",
+   "src": "JTuDYc_YKNE"
+  },
+  {
+   "rule": "Trust sharp prices more as limits rise toward kick-off.",
+   "topic": "market",
+   "src": "QkOXb3DIAyk"
+  },
+  {
+   "rule": "Use retail books for bets, sharp books for pricing.",
+   "topic": "market",
+   "src": "QkOXb3DIAyk"
+  },
+  {
+   "rule": "Keep full records of every bet.",
+   "topic": "ev",
+   "src": "seXJc1fgE2Q"
+  },
+  {
+   "rule": "Study each book's behaviour (who copies whom, limits).",
+   "topic": "ev",
+   "src": "seXJc1fgE2Q"
+  },
+  {
+   "rule": "Measure CLV only against a sharp close (Pinnacle no-vig) in liquid markets.",
+   "topic": "clv",
+   "src": "MIkpsiJzbcA"
+  },
+  {
+   "rule": "For thin markets use results + model testing, not CLV alone.",
+   "topic": "clv",
+   "src": "MIkpsiJzbcA"
+  },
+  {
+   "rule": "Weight CLV equally across the season; be more tolerant early in the season.",
+   "topic": "clv",
+   "src": "MIt4eDodTRs"
+  },
+  {
+   "rule": "Convert every line move to a no-vig probability difference before calling it CLV.",
+   "topic": "clv",
+   "src": "MyQQZrbC_rU"
+  },
+  {
+   "rule": "Expect limits at soft books if you consistently beat the close.",
+   "topic": "clv",
+   "src": "R13xpBeTP0E"
+  },
+  {
+   "rule": "Aim to beat the closing line as often as possible; record it for every bet.",
+   "topic": "clv",
+   "src": "7hkLi0l3DjQ"
+  },
+  {
+   "rule": "Bet early only if you have a reason (model or information); otherwise bet near the close at the best price.",
+   "topic": "clv",
+   "src": "eFd_LWmH2bQ"
+  },
+  {
+   "rule": "Review CLV of bets daily, not just wins/losses.",
+   "topic": "clv",
+   "src": "CMYacWc27pI"
+  },
+  {
+   "rule": "Without a model, do not bet openers; use top-down near the close.",
+   "topic": "clv",
+   "src": "m3wVQHqh34w"
+  },
+  {
+   "rule": "Never bet above full Kelly; use a fraction because your probabilities are estimates.",
+   "topic": "bankroll",
+   "src": "-9JM9suCIHs"
+  },
+  {
+   "rule": "Audit your high-confidence bets separately; if they do not win more, flat-stake.",
+   "topic": "bankroll",
+   "src": "19oL9n45nxY"
+  },
+  {
+   "rule": "Flat staking is the safe default when you cannot measure your edge.",
+   "topic": "bankroll",
+   "src": "19oL9n45nxY"
+  },
+  {
+   "rule": "Expect realistic edges of 2-5%, not 20%.",
+   "topic": "bankroll",
+   "src": "AQyy90pcLCo"
+  },
+  {
+   "rule": "Get an edge first, then size bets.",
+   "topic": "bankroll",
+   "src": "Cc1RMqs7dYk"
+  },
+  {
+   "rule": "Default to 1% flat or 1/4 Kelly; never exceed full Kelly.",
+   "topic": "bankroll",
+   "src": "Cc1RMqs7dYk"
+  },
+  {
+   "rule": "Size so that a normal downswing does not make you quit.",
+   "topic": "bankroll",
+   "src": "Cc1RMqs7dYk"
+  },
+  {
+   "rule": "Prefer half Kelly or less: you lose little growth and avoid the cliff of over-betting.",
+   "topic": "bankroll",
+   "src": "u0E92XePpps"
+  },
+  {
+   "rule": "Do not change your method after a short losing run if CLV is still positive.",
+   "topic": "bankroll",
+   "src": "2Si72T23hdE"
+  },
+  {
+   "rule": "Check a filter's results manually on a few matches before trusting a back-test.",
+   "topic": "bankroll",
+   "src": "SY2EkeW-hHo"
+  },
+  {
+   "rule": "Test significance (p-value) before believing a strategy.",
+   "topic": "bankroll",
+   "src": "SY2EkeW-hHo"
+  },
+  {
+   "rule": "Size by risk (stake), not by target win.",
+   "topic": "bankroll",
+   "src": "c1QXNOr3SeQ"
+  },
+  {
+   "rule": "Hedge only when the position is too large for your bankroll.",
+   "topic": "bankroll",
+   "src": "c1QXNOr3SeQ"
+  },
+  {
+   "rule": "Use sharp main-market lines to price derivative markets (halves, team totals, props).",
+   "topic": "bankroll",
+   "src": "IfJgC7A494Y"
+  },
+  {
+   "rule": "Watch the late move at sharp books; a small late move against you is a warning sign.",
+   "topic": "market",
+   "src": "_K9fahQFPeA"
+  },
+  {
+   "rule": "For 1X2/moneyline football, late sharp moves are more usable than in handicap markets.",
+   "topic": "market",
+   "src": "_K9fahQFPeA"
+  },
+  {
+   "rule": "Before betting into a big move, check for news (injury, rotation) that explains it.",
+   "topic": "market",
+   "src": "RYvYYyntgts"
+  },
+  {
+   "rule": "Treat large jumps as information to verify, not automatic value.",
+   "topic": "market",
+   "src": "RYvYYyntgts"
+  },
+  {
+   "rule": "Use Pinnacle as the lead indicator; treat bet-percentage sites with caution.",
+   "topic": "market",
+   "src": "oGjzbCl1ZkI"
+  },
+  {
+   "rule": "Judge bets by price vs fair probability and CLV, never by the result.",
+   "topic": "market",
+   "src": "rLjKFy33zeQ"
+  },
+  {
+   "rule": "Look for ticket/handle discrepancies and check whether the line moved with the money.",
+   "topic": "market",
+   "src": "7uugQiAQKVc"
+  },
+  {
+   "rule": "With an edge, bet early; without one, wait for the efficient price.",
+   "topic": "market",
+   "src": "7uugQiAQKVc"
+  },
+  {
+   "rule": "Free bets: EV = p × profit (stake not returned); prefer longer odds unless protecting the account.",
+   "topic": "market",
+   "src": "NfYOcB_6WI8"
+  },
+  {
+   "rule": "Avoid parlays unless each leg is +EV or correlated and mispriced.",
+   "topic": "market",
+   "src": "NfYOcB_6WI8"
+  },
+  {
+   "rule": "Line moving against heavy public money is a signal worth checking.",
+   "topic": "market",
+   "src": "Vy2yMyd_fHQ"
+  },
+  {
+   "rule": "On exchanges, compare total cost (fee + spread) with bookmaker margin before choosing where to bet.",
+   "topic": "pros",
+   "src": "M1T0OlG3XEU"
+  },
+  {
+   "rule": "Post limit orders (be a maker) when your edge is small.",
+   "topic": "pros",
+   "src": "M1T0OlG3XEU"
+  },
+  {
+   "rule": "Re-validate your edge regularly; track when it decays (CLV falling).",
+   "topic": "pros",
+   "src": "krGByrd20vY"
+  },
+  {
+   "rule": "Check model calibration (predicted vs observed frequency) by probability bucket.",
+   "topic": "pros",
+   "src": "_XgQBjoATgc"
+  },
+  {
+   "rule": "Write down the counter-argument before each bet.",
+   "topic": "pros",
+   "src": "2jRrmNaudHU"
+  },
+  {
+   "rule": "Keep a business routine: logging, review, fixed staking.",
+   "topic": "pros",
+   "src": "2jRrmNaudHU"
+  },
+  {
+   "rule": "Before any bet, write the break-even probability of the price and your own probability.",
+   "topic": "pros",
+   "src": "rmyMp8aMkas"
+  },
+  {
+   "rule": "Judge any model (including yours) by out-of-sample CLV and calibration, not by claims.",
+   "topic": "pros",
+   "src": "etYEMo4Hc6Q"
+  },
+  {
+   "rule": "After a big loss, check CLV and whether large fills were adversely selected before changing the method.",
+   "topic": "pros",
+   "src": "cytIaFsn434"
+  },
+  {
+   "rule": "Rotate across soft books; spread volume to delay limits.",
+   "topic": "pros",
+   "src": "1i58gsuG5-Q"
+  },
+  {
+   "rule": "Plan bankroll growth around limits, not just edge.",
+   "topic": "pros",
+   "src": "1i58gsuG5-Q"
+  },
+  {
+   "rule": "Start simple (Excel/Poisson), validate, then add complexity.",
+   "topic": "model",
+   "src": "Iu1JgQJXUWU"
+  },
+  {
+   "rule": "Build a model in layers: predictive stats -> ratings -> player adjustments -> game-day news -> price -> results log.",
+   "topic": "model",
+   "src": "mMa_EunzHbg"
+  },
+  {
+   "rule": "Expect edges to decay; re-test every season.",
+   "topic": "model",
+   "src": "mMa_EunzHbg"
+  },
+  {
+   "rule": "Treat a basic Poisson as a learning tool and price checker, not a money-maker.",
+   "topic": "model",
+   "src": "D6etZsBk5F0"
+  },
+  {
+   "rule": "Pick a model type that fits the sport's scoring process.",
+   "topic": "model",
+   "src": "D6etZsBk5F0"
+  },
+  {
+   "rule": "Build every market from one score grid.",
+   "topic": "model",
+   "src": "SiBhLYf8YJ4"
+  },
+  {
+   "rule": "Use Dixon-Coles correction for low scores; fit rho per league.",
+   "topic": "model",
+   "src": "gWhgQ9kQTCU"
+  },
+  {
+   "rule": "Weight recent matches; use a large sample.",
+   "topic": "model",
+   "src": "gWhgQ9kQTCU"
+  },
+  {
+   "rule": "Fit attack/defence/home advantage with a Poisson GLM rather than simple averages.",
+   "topic": "model",
+   "src": "BJ7I76PlQJM"
+  },
+  {
+   "rule": "Over 2.5 = 1 - CDF(2, λ_total).",
+   "topic": "model",
+   "src": "TpUUcXIyBYw"
+  },
+  {
+   "rule": "Use separate home and away averages for better ratings.",
+   "topic": "model",
+   "src": "vg5BxFCdYnE"
+  },
+  {
+   "rule": "Compare model families on the same out-of-sample data (log-loss / RPS).",
+   "topic": "model",
+   "src": "E6WusHLjJyM"
+  },
+  {
+   "rule": "If the model disagrees massively with the market, suspect the model first (team news, data errors) before betting.",
+   "topic": "model",
+   "src": "K7Kvpogk2jY"
+  },
+  {
+   "rule": "Blend your model with the market (Pinnacle no-vig) instead of trusting it alone.",
+   "topic": "model",
+   "src": "6HN-d9mC0DI"
+  },
+  {
+   "rule": "Line-shop every bet.",
+   "topic": "model",
+   "src": "6HN-d9mC0DI"
+  },
+  {
+   "rule": "Rate teams on xG for/against (rolling), not on goals or results.",
+   "topic": "xg",
+   "src": "bpjLyFyLlXs"
+  },
+  {
+   "rule": "Regress goal-based form toward xG-based form.",
+   "topic": "xg",
+   "src": "bpjLyFyLlXs"
+  },
+  {
+   "rule": "Prefer AH/totals at sharp books over 1X2 at soft books when margins are lower.",
+   "topic": "ah",
+   "src": "1HabMeP0bww"
+  },
+  {
+   "rule": "Settle quarter lines as two half-stakes on the neighbouring lines.",
+   "topic": "ah",
+   "src": "C8txWVZvgZI"
+  }
+ ],
+ "formulas": [
+  {
+   "formula": "p = |A|/(|A|+100) for A<0; p = 100/(A+100) for A>0",
+   "src": "67nLVDcCVHU"
+  },
+  {
+   "formula": "EV = p*profit - (1-p)*stake",
+   "src": "hMFqfjG9WII"
+  },
+  {
+   "formula": "EV = sum(p_i * payoff_i)",
+   "src": "JiD9dqUYalQ"
+  },
+  {
+   "formula": "Overround = sum(1/odds_i) - 1",
+   "src": "Wo3kxzPMzEM"
+  },
+  {
+   "formula": "p_i = (1/o_i) / sum_j(1/o_j)",
+   "src": "469CZUry9Os"
+  },
+  {
+   "formula": "p_fair = p_implied / overround_total",
+   "src": "v0m6Y-P67ik"
+  },
+  {
+   "formula": "Kelly f = edge / (decimal_odds - 1)",
+   "src": "EQt2sq0_s64"
+  },
+  {
+   "formula": "edge = p*decimal_odds - 1",
+   "src": "nN8XR7IlKo4"
+  },
+  {
+   "formula": "f* = p - q/b (b = net odds)",
+   "src": "-9JM9suCIHs"
+  },
+  {
+   "formula": "f* = p - q/b",
+   "src": "u0E92XePpps"
+  },
+  {
+   "formula": "Free bet EV = p_win × (odds-1) × stake",
+   "src": "NfYOcB_6WI8"
+  },
+  {
+   "formula": "break-even p = 1/decimal_odds",
+   "src": "rmyMp8aMkas"
+  },
+  {
+   "formula": "P(k) = λ^k e^-λ / k!",
+   "src": "SiBhLYf8YJ4"
+  },
+  {
+   "formula": "P(i,j) = P_home(i) × P_away(j)",
+   "src": "SiBhLYf8YJ4"
+  },
+  {
+   "formula": "τ correction on 0-0,1-0,0-1,1-1 with ρ",
+   "src": "gWhgQ9kQTCU"
+  },
+  {
+   "formula": "fair odds = 1/p",
+   "src": "gWhgQ9kQTCU"
+  },
+  {
+   "formula": "log(λ) = home + attack_team + defence_opponent",
+   "src": "BJ7I76PlQJM"
+  },
+  {
+   "formula": "P(goals ≤ k) = CDF(k, λ)",
+   "src": "TpUUcXIyBYw"
+  },
+  {
+   "formula": "λ_home = Att_home × Def_away × avg_home_goals",
+   "src": "vg5BxFCdYnE"
+  },
+  {
+   "formula": "xG(shot) = logistic(β·features)",
+   "src": "310_eW0hUqQ"
+  },
+  {
+   "formula": "AH quarter line = 0.5×line_low + 0.5×line_high",
+   "src": "C8txWVZvgZI"
+  }
+ ],
+ "red_flags": [
+  {
+   "warning": "Claims of 'mathematically guaranteed' profit and big income testimonials (sales framing).",
+   "src": "62hIbH_kUUI"
+  },
+  {
+   "warning": "Promotes a paid tool.",
+   "src": "akXoUJAsS1g"
+  },
+  {
+   "warning": "US-market specific; income claims.",
+   "src": "ANFyrQro5Pw"
+  },
+  {
+   "warning": "Promotes Trademate tool.",
+   "src": "okmH849aea4"
+  },
+  {
+   "warning": "Promotes a paid tool.",
+   "src": "eY2WLBvv0DE"
+  },
+  {
+   "warning": "Tool promotion.",
+   "src": "s2ObV2OrJmo"
+  },
+  {
+   "warning": "Tool promotion.",
+   "src": "PR9vChs1pBo"
+  },
+  {
+   "warning": "Sales pitch for a tool.",
+   "src": "u86ZiBOIfj8"
+  },
+  {
+   "warning": "Tool promotion.",
+   "src": "ybxQF8CKfas"
+  },
+  {
+   "warning": "Risked ~40% of bankroll on day one: bad practice.",
+   "src": "W7Xq_Tx184k"
+  },
+  {
+   "warning": "Gives an example of a tip from a team insider: that is insider betting, illegal in most jurisdictions.",
+   "src": "CcxbQ58TVms"
+  },
+  {
+   "warning": "Largely about US promos; football relevance limited.",
+   "src": "XZvXWVztJoY"
+  },
+  {
+   "warning": "Sells picks.",
+   "src": "ZdvF27j8H2E"
+  },
+  {
+   "warning": "Long course with heavy self-promotion.",
+   "src": "seXJc1fgE2Q"
+  },
+  {
+   "warning": "Says beating the close 'guarantees' long-term profit: overstated.",
+   "src": "eFd_LWmH2bQ"
+  },
+  {
+   "warning": "Tool promotion.",
+   "src": "CMYacWc27pI"
+  },
+  {
+   "warning": "Small-sample results presented as model proof.",
+   "src": "a2X_BJ3d68U"
+  },
+  {
+   "warning": "Overstates that Kelly 'never works' in sports; fractional Kelly on a measured edge is sound.",
+   "src": "19oL9n45nxY"
+  },
+  {
+   "warning": "Low information density in the readable part.",
+   "src": "DsUYWsis46k"
+  },
+  {
+   "warning": "Affiliate promotion.",
+   "src": "2Si72T23hdE"
+  },
+  {
+   "warning": "Small samples per team.",
+   "src": "SY2EkeW-hHo"
+  },
+  {
+   "warning": "Model results on 15 bets presented as success.",
+   "src": "_K9fahQFPeA"
+  },
+  {
+   "warning": "Selling picks package ($500).",
+   "src": "dH1aAt_6uM8"
+  },
+  {
+   "warning": "Claims CLV makes profit a 'mathematical certainty': only in the long run and with risk control.",
+   "src": "rLjKFy33zeQ"
+  },
+  {
+   "warning": "Betting splits data quality varies by site.",
+   "src": "7uugQiAQKVc"
+  },
+  {
+   "warning": "Bet-split sources are not fully transparent.",
+   "src": "Vy2yMyd_fHQ"
+  },
+  {
+   "warning": "Readable part is mostly intro.",
+   "src": "Rnpc_jemm10"
+  },
+  {
+   "warning": "The 'information' meant is public-data speed/quality; insider info is illegal and excluded.",
+   "src": "_XgQBjoATgc"
+  },
+  {
+   "warning": "Most social-media 'models' are untested.",
+   "src": "etYEMo4Hc6Q"
+  },
+  {
+   "warning": "Tout business promotion.",
+   "src": "3FpV-iOXvQo"
+  },
+  {
+   "warning": "Sponsor segment.",
+   "src": "Iu1JgQJXUWU"
+  },
+  {
+   "warning": "Promotional framing of 'winning bets'.",
+   "src": "TpUUcXIyBYw"
+  },
+  {
+   "warning": "Huge 'value' vs market usually means model error.",
+   "src": "K7Kvpogk2jY"
+  },
+  {
+   "warning": "Broker promotion.",
+   "src": "1HabMeP0bww"
+  }
+ ],
+ "videos": [
+  {
+   "id": "-9JM9suCIHs",
+   "q": 5,
+   "filler": 0.05,
+   "points": [
+    "Kelly maximises the expected long-run growth rate of wealth, not expected profit per bet.",
+    "Example game: 70% coin paying 4:6; betting a fixed $5 grows wealth ~0.5% per flip on average, Kelly sizing ~1.1% per flip.",
+    "Over-betting beyond Kelly lowers growth and can lead to ruin even with an edge."
+   ],
+   "rules": [
+    "Never bet above full Kelly; use a fraction because your probabilities are estimates."
+   ],
+   "formulas": [
+    "f* = p - q/b (b = net odds)"
+   ],
+   "warn": [],
+   "topic": "bankroll",
+   "title": "The Kelly Criterion - Mutual Information",
+   "url": "https://www.youtube.com/watch?v=-9JM9suCIHs"
+  },
+  {
+   "id": "Cc1RMqs7dYk",
+   "q": 5,
+   "filler": 0.15,
+   "points": [
+    "Your bankroll is what you are willing to lose before quitting (Stanford Wong); the emotional bankroll must match the money bankroll.",
+    "Bankroll management cannot create an edge; it only stops over-betting from ruining an edge.",
+    "Kelly is best for growth but assumes a known edge; most bettors use 1/2 or 1/4 Kelly.",
+    "Flat staking around 1% per bet is the norm when the edge is uncertain.",
+    "Under-betting costs only slower growth; over-betting raises risk of ruin, which is far worse."
+   ],
+   "rules": [
+    "Get an edge first, then size bets.",
+    "Default to 1% flat or 1/4 Kelly; never exceed full Kelly.",
+    "Size so that a normal downswing does not make you quit."
+   ],
+   "warn": [],
+   "topic": "bankroll",
+   "title": "Sports Betting: Building a Bankroll - Unabated",
+   "url": "https://www.youtube.com/watch?v=Cc1RMqs7dYk"
+  },
+  {
+   "id": "u0E92XePpps",
+   "q": 5,
+   "filler": 0.1,
+   "points": [
+    "Bankrolls multiply: a +50% then -50% sequence leaves 75%; losses hurt more than equal-size wins.",
+    "Kelly fraction = P(win) - P(lose)/odds; a 60/40 even-money coin -> 20%.",
+    "Growth at full Kelly ~2% per flip; at 2x Kelly (40%) growth falls to ~0; at 50% growth is negative (-3.4% per bet).",
+    "Half Kelly (10%) earns ~1.5% per flip: about 3/4 of max growth for half the risk.",
+    "100 flips from $1000: Kelly typical result ~$7,500; betting 50% each time typical result ~$33."
+   ],
+   "rules": [
+    "Prefer half Kelly or less: you lose little growth and avoid the cliff of over-betting."
+   ],
+   "formulas": [
+    "f* = p - q/b"
+   ],
+   "warn": [],
+   "topic": "bankroll",
+   "title": "The Math Behind Optimal Bet Sizing - The Synthetic Mind",
+   "url": "https://www.youtube.com/watch?v=u0E92XePpps"
+  },
+  {
+   "id": "MIkpsiJzbcA",
+   "q": 5,
+   "filler": 0.15,
+   "points": [
+    "CLV assumes the closing price is the fair price; it is reliable only in markets with a sharp, high-limit close.",
+    "Props and partial-game derivatives get too little sharp money; their closing lines carry little signal, so CLV there is close to meaningless.",
+    "Rule of thumb: if your market is not offered by a sharp book like Pinnacle or Circa, CLV does not mean much there.",
+    "You can follow the CLV playbook and still lose if you measure against a weak closing line."
+   ],
+   "rules": [
+    "Measure CLV only against a sharp close (Pinnacle no-vig) in liquid markets.",
+    "For thin markets use results + model testing, not CLV alone."
+   ],
+   "warn": [],
+   "topic": "clv",
+   "title": "You're Using Closing Line Value Wrong - Unabated",
+   "url": "https://www.youtube.com/watch?v=MIkpsiJzbcA"
+  },
+  {
+   "id": "MyQQZrbC_rU",
+   "q": 5,
+   "filler": 0.2,
+   "points": [
+    "Moving a line by one point is not equal value everywhere: crossing a key number (e.g. 3 in NFL) is worth far more than other points.",
+    "Track CLV in probability/price terms against the no-vig close, not 'points moved'.",
+    "Big line moves that lose do not prove CLV is useless; single results are noise."
+   ],
+   "rules": [
+    "Convert every line move to a no-vig probability difference before calling it CLV."
+   ],
+   "warn": [],
+   "topic": "clv",
+   "title": "Beating the Closing Line Doesn't Mean What You Think - Circles Off",
+   "url": "https://www.youtube.com/watch?v=MyQQZrbC_rU"
+  },
+  {
+   "id": "469CZUry9Os",
+   "q": 5,
+   "filler": 0.1,
+   "points": [
+    "Pinnacle overround on big two-way markets is about 2-5%; soft retail books 8-15%, more on parlays.",
+    "Multiplicative devig: convert each price to 1/odds, sum, divide each by the sum.",
+    "1.91/1.91 devigs to exactly 50/50; the 4.7% is pure margin.",
+    "Devigging is the starting point of every edge strategy: value betting, arbitrage, CLV."
+   ],
+   "rules": [
+    "Devig the sharp market before comparing any price."
+   ],
+   "formulas": [
+    "p_i = (1/o_i) / sum_j(1/o_j)"
+   ],
+   "warn": [],
+   "topic": "devig",
+   "title": "Devigging Explained: True Probability From Sharp Odds - Claw Arbs",
+   "url": "https://www.youtube.com/watch?v=469CZUry9Os"
+  },
+  {
+   "id": "nN8XR7IlKo4",
+   "q": 5,
+   "filler": 0.05,
+   "points": [
+    "Edge formula for negative American odds: (p*(|A|+100) - |A|) / |A|; at -110 with p=0.5 the edge is -4.55%.",
+    "Example: model probability 72% at -220 gives edge (0.72*320 - 220)/220 = +4.73%.",
+    "For positive odds: (p*(A+100) - 100)/100."
+   ],
+   "rules": [
+    "Compute the edge for every bet and size by it."
+   ],
+   "formulas": [
+    "edge = p*decimal_odds - 1"
+   ],
+   "warn": [],
+   "topic": "ev",
+   "title": "Math Hacks - Calculating Your Edge - Captain Jack Andrews",
+   "url": "https://www.youtube.com/watch?v=nN8XR7IlKo4"
+  },
+  {
+   "id": "mMa_EunzHbg",
+   "q": 5,
+   "filler": 0.2,
+   "points": [
+    "Pro's Excel NHL model: 341 bets, ~12% ROI, beat the close 87% of the time in 2016-17; no longer works because markets absorbed those edges.",
+    "Model architecture: research foundation (which stats predict results, via regression), team ratings, goalie/key-player adjustments, game-day adjustments, picks, results tab.",
+    "Validation separates real edges from luck: track CLV and ROI by tab of the model."
+   ],
+   "rules": [
+    "Build a model in layers: predictive stats -> ratings -> player adjustments -> game-day news -> price -> results log.",
+    "Expect edges to decay; re-test every season."
+   ],
+   "warn": [],
+   "topic": "model",
+   "title": "Building A Winning Sports Betting Model That Actually Works - Circles Off",
+   "url": "https://www.youtube.com/watch?v=mMa_EunzHbg"
+  },
+  {
+   "id": "SiBhLYf8YJ4",
+   "q": 5,
+   "filler": 0.2,
+   "points": [
+    "Inputs can be your own xG or xG 'borrowed' from market spreads/totals (faster).",
+    "Poisson turns expected goals into a correct-score grid; draw = sum of diagonal (0-0,1-1,...); stop at a sensible max (e.g. 10 goals).",
+    "Excel: POISSON.DIST(k, lambda, FALSE) for exactly k goals; P(0-0) = P(home 0) x P(away 0)."
+   ],
+   "rules": [
+    "Build every market from one score grid."
+   ],
+   "formulas": [
+    "P(k) = λ^k e^-λ / k!",
+    "P(i,j) = P_home(i) × P_away(j)"
+   ],
+   "warn": [],
+   "topic": "model",
+   "title": "How you can use Dixon-Coles to beat football markets - Bookie Bashing",
+   "url": "https://www.youtube.com/watch?v=SiBhLYf8YJ4"
+  },
+  {
+   "id": "gWhgQ9kQTCU",
+   "q": 5,
+   "filler": 0.1,
+   "points": [
+    "Data: 250k matches, 98 leagues since 2015: home teams average ~1.4 goals; 0 goals 24.1%, 1 goal 33.3%, 2 goals 23.7%.",
+    "A single league-average Poisson under-predicts blanks and big scores because it mixes strong and weak teams; each match needs its own two lambdas.",
+    "Don't build lambdas from 6 games: fit attack/defence ratings over ~48 matches with recency and shot-quality weighting.",
+    "Every market is a sum of cells: home win = lower triangle, draw = diagonal, over 2.5 = cells with 3+ goals, BTTS = both >0; fair odds = 1/p.",
+    "Example Spurs 1.15 vs Arsenal 1.55: H 28.3% / D 25.2% / A 46.5%, over 2.5 50.7%, BTTS 53.9%.",
+    "Pure Poisson under-prices draws; Dixon-Coles adds rho (~-0.06 in the Premier League) raising 0-0 and 1-1 and lowering 1-0 and 0-1 while keeping total 100% (0-0 6.7% to 7.4%, 1-1 12.0% to 12.7%)."
+   ],
+   "rules": [
+    "Use Dixon-Coles correction for low scores; fit rho per league.",
+    "Weight recent matches; use a large sample."
+   ],
+   "formulas": [
+    "τ correction on 0-0,1-0,0-1,1-1 with ρ",
+    "fair odds = 1/p"
+   ],
+   "warn": [],
+   "topic": "model",
+   "title": "How Football Odds Are Calculated (Poisson & Dixon-Coles) - Football Charts",
+   "url": "https://www.youtube.com/watch?v=gWhgQ9kQTCU"
+  },
+  {
+   "id": "6HN-d9mC0DI",
+   "q": 5,
+   "filler": 0.2,
+   "points": [
+    "No model is a crystal ball; everything is probabilities vs implied market probability (e.g. +300 = 25%).",
+    "Bet only when model probability exceeds the market's, and always at the best price available.",
+    "The first input to any model should be market data: if your model disagrees hugely with every book (e.g. 70% when all books say underdog), your model is wrong."
+   ],
+   "rules": [
+    "Blend your model with the market (Pinnacle no-vig) instead of trusting it alone.",
+    "Line-shop every bet."
+   ],
+   "warn": [],
+   "topic": "model",
+   "title": "Tutorial to Building Your Own Betting Model - OddsJam Edge",
+   "url": "https://www.youtube.com/watch?v=6HN-d9mC0DI"
+  },
+  {
+   "id": "bpjLyFyLlXs",
+   "q": 5,
+   "filler": 0.2,
+   "points": [
+    "xG = probability a typical shot of that type/location becomes a goal, fitted over many shots.",
+    "xG ratio predicts future goals better than goals do (R² ~0.59 vs lower for goals) because goals are rare and noisy; bookmakers use xG to set odds.",
+    "Single-match xG tells a different story than the score (luck, goalkeeper)."
+   ],
+   "rules": [
+    "Rate teams on xG for/against (rolling), not on goals or results.",
+    "Regress goal-based form toward xG-based form."
+   ],
+   "warn": [],
+   "topic": "xg",
+   "title": "How to Build An Expected Goals Model 1 - Friends of Tracking",
+   "url": "https://www.youtube.com/watch?v=bpjLyFyLlXs"
+  },
+  {
+   "id": "C8txWVZvgZI",
+   "q": 4,
+   "filler": 0.3,
+   "points": [
+    "-0.5 = win only; +0.5 = double chance; 0.0 = draw no bet.",
+    "-1.0: win by 1 = refund, win by 2+ = win.",
+    "-0.25: draw = lose half; +0.25: draw = win half; -0.75 = half on -0.5 and half on -1.0."
+   ],
+   "rules": [
+    "Settle quarter lines as two half-stakes on the neighbouring lines."
+   ],
+   "formulas": [
+    "AH quarter line = 0.5×line_low + 0.5×line_high"
+   ],
+   "warn": [],
+   "topic": "ah",
+   "title": "How Asian Handicap Betting Works (0.25 & 0.75) - Action Network",
+   "url": "https://www.youtube.com/watch?v=C8txWVZvgZI"
+  },
+  {
+   "id": "c1QXNOr3SeQ",
+   "q": 4,
+   "filler": 0.4,
+   "points": [
+    "Two ways to lose: making -EV bets, and betting too much on +EV bets.",
+    "Square-root bet sizing and 'bet to risk vs bet to win' are alternatives to full Kelly that reduce variance.",
+    "Partial hedging can be rational when a position has become too large for the bankroll."
+   ],
+   "rules": [
+    "Size by risk (stake), not by target win.",
+    "Hedge only when the position is too large for your bankroll."
+   ],
+   "warn": [],
+   "topic": "bankroll",
+   "title": "Minimize Variance - Dan Abrams - Good JuJu Bets",
+   "url": "https://www.youtube.com/watch?v=c1QXNOr3SeQ"
+  },
+  {
+   "id": "Wo3kxzPMzEM",
+   "q": 4,
+   "filler": 0.2,
+   "points": [
+    "-110 on both sides implies 52.4% each, 104.8% total; the 4.8% above 100% is the margin.",
+    "Hold is not the same as what the book earns on every bet, but it is the cost built into the market.",
+    "A real edge still loses often; losing streaks are unavoidable."
+   ],
+   "rules": [
+    "Use predetermined limits and never chase losses."
+   ],
+   "formulas": [
+    "Overround = sum(1/odds_i) - 1"
+   ],
+   "warn": [],
+   "topic": "devig",
+   "title": "Vig, Fair Odds & Expected Value Explained - DFSnDonuts",
+   "url": "https://www.youtube.com/watch?v=Wo3kxzPMzEM"
+  },
+  {
+   "id": "hxZQ6qEEXsg",
+   "q": 4,
+   "filler": 0.25,
+   "points": [
+    "Pinnacle +102/-112 devigs to about +106/-106; a soft book offering +100 on the -106 side is +EV.",
+    "The no-vig price is the 'price of indifference' if the book had zero house edge.",
+    "Pinnacle's no-vig is an estimate: allow some leeway rather than treating 1 cent as edge."
+   ],
+   "rules": [
+    "Check before every bet that your odds beat Pinnacle's no-vig odds by a margin."
+   ],
+   "warn": [],
+   "topic": "devig",
+   "title": "What you need to check before placing a bet (No vig) - OddsJam",
+   "url": "https://www.youtube.com/watch?v=hxZQ6qEEXsg"
+  },
+  {
+   "id": "v0m6Y-P67ik",
+   "q": 4,
+   "filler": 0.15,
+   "points": [
+    "Worked example: Pinnacle over -108 / under -105 = 51.8% + 51.3% = 103.1% overround; devigged 50.3% / 49.7%.",
+    "Shorter prices mean higher implied probability: 1.5 -> 67%, 2.0 -> 50%."
+   ],
+   "rules": [
+    "Measure the overround of each market; high overround markets are harder to beat."
+   ],
+   "formulas": [
+    "p_fair = p_implied / overround_total"
+   ],
+   "warn": [],
+   "topic": "devig",
+   "title": "No-Vig Fair Odds: Remove the Bookmaker Margin - Iron Marker",
+   "url": "https://www.youtube.com/watch?v=v0m6Y-P67ik"
+  },
+  {
+   "id": "67nLVDcCVHU",
+   "q": 4,
+   "filler": 0.2,
+   "points": [
+    "Implied probability from American odds: negative odds -> |odds|/(|odds|+100); positive -> 100/(odds+100).",
+    "Compare a retail book's implied probability to a sharp book (Pinnacle) for the same outcome; a 3-point gap (53.5% vs 56.5%) signals an underpriced side.",
+    "Pinnacle is treated as 'true' because it takes large bets, does not ban winners, and moves fast on sharp action.",
+    "Comparison must be done after removing the vig from the sharp line."
+   ],
+   "rules": [
+    "Use Pinnacle no-vig probability as the reference; bet the retail side only when its implied probability is below it."
+   ],
+   "formulas": [
+    "p = |A|/(|A|+100) for A<0; p = 100/(A+100) for A>0"
+   ],
+   "warn": [],
+   "topic": "ev",
+   "title": "How to Find +EV Bets: Implied vs True Probability - SharpMoney",
+   "url": "https://www.youtube.com/watch?v=67nLVDcCVHU"
+  },
+  {
+   "id": "hMFqfjG9WII",
+   "q": 4,
+   "filler": 0.05,
+   "points": [
+    "EV = P(win) x profit - P(lose) x stake.",
+    "Example EPL 3-way: Nottingham Forest +720 with fair probability 11.79% gives EV -0.33 per $10; if your own estimate is 15%, EV = +$2.30 per $10.",
+    "Low-margin books like Pinnacle cost roughly 20-40 cents per $10 staked on average; recreational books $1 or more."
+   ],
+   "rules": [
+    "Calculate EV before every bet.",
+    "Prefer low-margin books: the margin alone can be 2-10% of stake."
+   ],
+   "formulas": [
+    "EV = p*profit - (1-p)*stake"
+   ],
+   "warn": [],
+   "topic": "ev",
+   "title": "How to Calculate Expected Value - Pinnacle",
+   "url": "https://www.youtube.com/watch?v=hMFqfjG9WII"
+  },
+  {
+   "id": "hniXs3e9ooI",
+   "q": 4,
+   "filler": 0.2,
+   "points": [
+    "Not every 4% EV bet is equal: check whether at least half of the sharp books (Pinnacle, Circa, BetOnline, Bookmaker) agree.",
+    "Weight the sharp price by its liquidity: Pinnacle taking 5K on a prop or 20K on a main line is more trustworthy than a low-limit line.",
+    "Lines far from kickoff with low limits are less reliable fair prices."
+   ],
+   "rules": [
+    "Require agreement among several sharp books before calling a bet +EV.",
+    "Give more weight to sharp prices with high limits and close to kick-off."
+   ],
+   "warn": [],
+   "topic": "ev",
+   "title": "Why You're Losing +EV Bets - Edge Zone",
+   "url": "https://www.youtube.com/watch?v=hniXs3e9ooI"
+  },
+  {
+   "id": "CcxbQ58TVms",
+   "q": 4,
+   "filler": 0.2,
+   "points": [
+    "An edge means a quantifiable positive expected value, not a gut feeling or a 'team is due' story.",
+    "Four sharp edge sources: news/information speed, modelling, market/price shopping, and specialist knowledge of small markets.",
+    "News edges are the largest but the market reprices public news within minutes."
+   ],
+   "rules": [
+    "Only count an edge if you can quantify it.",
+    "Use only public news; acting on confidential tips from team insiders is illegal insider betting."
+   ],
+   "warn": [
+    "Gives an example of a tip from a team insider: that is insider betting, illegal in most jurisdictions."
+   ],
+   "topic": "ev",
+   "title": "Sports Betting Edges Explained - Unabated",
+   "url": "https://www.youtube.com/watch?v=CcxbQ58TVms"
+  },
+  {
+   "id": "KpNwHBJikoM",
+   "q": 4,
+   "filler": 0.15,
+   "points": [
+    "Most winning bettors are top-down, not originators: they take a source of truth (market makers) and bet stale prices elsewhere.",
+    "Example: laying -1 at one book while the market has moved to -2.5 is a theoretical edge.",
+    "Identify which books lead line moves (market makers) and accept higher limits and sharp action."
+   ],
+   "rules": [
+    "Identify the market-maker book for each league and use it as the reference.",
+    "Bet stale lines at slower books before they update."
+   ],
+   "warn": [],
+   "topic": "ev",
+   "title": "Pro Sports Bettors Don't Pick Winners - Unabated",
+   "url": "https://www.youtube.com/watch?v=KpNwHBJikoM"
+  },
+  {
+   "id": "EQt2sq0_s64",
+   "q": 4,
+   "filler": 0.15,
+   "points": [
+    "Process: find the edge, bet it appropriately, repeat; bankroll management cannot turn a losing method into a winning one.",
+    "Kelly simplest form: stake = edge / odds-to-one; a 5% edge on an even-money coin flip -> about 5% of bankroll.",
+    "Because real edges cannot be measured exactly, use a fraction of Kelly."
+   ],
+   "rules": [
+    "Fix the edge first, then the staking."
+   ],
+   "formulas": [
+    "Kelly f = edge / (decimal_odds - 1)"
+   ],
+   "warn": [],
+   "topic": "ev",
+   "title": "Why Most Sports Bettors Never Win - Unabated",
+   "url": "https://www.youtube.com/watch?v=EQt2sq0_s64"
+  },
+  {
+   "id": "zD6jrDhhPMw",
+   "q": 4,
+   "filler": 0.2,
+   "points": [
+    "Top-down = take a sharper source of truth and bet the same outcome priced better elsewhere (formerly 'steam chasing' / 'board cleaning').",
+    "Bottom-up = form your own number via a model or unpriced information.",
+    "Most beginners should start top-down; bottom-up requires a proven model."
+   ],
+   "rules": [
+    "Start top-down; move to bottom-up only after a model beats the market in testing."
+   ],
+   "warn": [],
+   "topic": "ev",
+   "title": "Which Way To Bet Sports Is The Best Way - Captain Jack Andrews",
+   "url": "https://www.youtube.com/watch?v=zD6jrDhhPMw"
+  },
+  {
+   "id": "QkOXb3DIAyk",
+   "q": 4,
+   "filler": 0.15,
+   "points": [
+    "Sharp books open lines days ahead with low limits (~10k for NFL), raise them to ~50k as news arrives, and to 100-200k near game time.",
+    "Closing sharp prices are very accurate because high-limit sharp action shaped them all week.",
+    "Retail books limit individual winning bettors; sharp books limit per market, not per person."
+   ],
+   "rules": [
+    "Trust sharp prices more as limits rise toward kick-off.",
+    "Use retail books for bets, sharp books for pricing."
+   ],
+   "warn": [],
+   "topic": "market",
+   "title": "Using Sharp Books to Beat Soft Books - Outlier",
+   "url": "https://www.youtube.com/watch?v=QkOXb3DIAyk"
+  },
+  {
+   "id": "_K9fahQFPeA",
+   "q": 4,
+   "filler": 0.35,
+   "points": [
+    "Bob McCune's rule: sharp movement is usually late and subtle (e.g. +1 to -1 twenty minutes before kick-off at a sharp book).",
+    "Cost of waiting: the number can move away (7.5 to 8.5) before you bet.",
+    "In moneyline sports a late move is only a direction signal; in spread sports the number itself matters more."
+   ],
+   "rules": [
+    "Watch the late move at sharp books; a small late move against you is a warning sign.",
+    "For 1X2/moneyline football, late sharp moves are more usable than in handicap markets."
+   ],
+   "warn": [
+    "Model results on 15 bets presented as success."
+   ],
+   "topic": "market",
+   "title": "How Sharp Bettors Read Line Movement - MGCovers",
+   "url": "https://www.youtube.com/watch?v=_K9fahQFPeA"
+  },
+  {
+   "id": "RYvYYyntgts",
+   "q": 4,
+   "filler": 0.35,
+   "points": [
+    "Markets have become sharper and adjust faster since more money and prediction markets entered.",
+    "Small moves (+3.5 to +3) are often sharp; big moves (+1.5 to -3) in a sharp market are often public overreaction or injury news.",
+    "If your model line differs a lot from the market (e.g. 8 points) consider the moneyline instead of the spread."
+   ],
+   "rules": [
+    "Before betting into a big move, check for news (injury, rotation) that explains it.",
+    "Treat large jumps as information to verify, not automatic value."
+   ],
+   "warn": [],
+   "topic": "market",
+   "title": "Sharp Money or Public Overreaction - MGCovers",
+   "url": "https://www.youtube.com/watch?v=RYvYYyntgts"
+  },
+  {
+   "id": "oGjzbCl1ZkI",
+   "q": 4,
+   "filler": 0.3,
+   "points": [
+    "Sharp money shows first at a handful of sharp books (Pinnacle the main reference, Circa, CRIS); when they move ahead of the market, others follow.",
+    "Compare sharp books with public books (Bovada, William Hill) to see where sharps and squares differ.",
+    "Reverse line movement: line moves against the side most tickets are on (e.g. 70% tickets on favourite, dog line shortens).",
+    "RLM is more useful as confirmation of a position you already have than as a standalone trigger."
+   ],
+   "rules": [
+    "Use Pinnacle as the lead indicator; treat bet-percentage sites with caution."
+   ],
+   "warn": [],
+   "topic": "market",
+   "title": "Reverse Line Movement - WagerTalk Experts",
+   "url": "https://www.youtube.com/watch?v=oGjzbCl1ZkI"
+  },
+  {
+   "id": "rLjKFy33zeQ",
+   "q": 4,
+   "filler": 0.25,
+   "points": [
+    "The closing line reflects the most information (weather, injuries, news), so beating it means you got ahead of information.",
+    "Example: bad weather drops totals (38 to 34.5); betting the under before the adjustment is the edge.",
+    "A bet is good or bad by price vs probability, not by result (roulette 35:1 on 38 slots is bad even if it wins)."
+   ],
+   "rules": [
+    "Judge bets by price vs fair probability and CLV, never by the result."
+   ],
+   "warn": [
+    "Claims CLV makes profit a 'mathematical certainty': only in the long run and with risk control."
+   ],
+   "topic": "market",
+   "title": "3 Concepts Every Winning Bettor Must Know (CLV, RLM) - WagerTalk",
+   "url": "https://www.youtube.com/watch?v=rLjKFy33zeQ"
+  },
+  {
+   "id": "NfYOcB_6WI8",
+   "q": 4,
+   "filler": 0.2,
+   "points": [
+    "No betting rule is universal; advice depends on your goal (max value vs keeping accounts alive).",
+    "Free bet maths: $100 free bet at +300 has EV $75; at -150 about $40.",
+    "Optimising every bonus perfectly flags you as sharp and gets you limited.",
+    "Parlays can be +EV only if every leg is +EV or correlation is mispriced (e.g. props not yet adjusted after a QB is ruled out)."
+   ],
+   "rules": [
+    "Free bets: EV = p × profit (stake not returned); prefer longer odds unless protecting the account.",
+    "Avoid parlays unless each leg is +EV or correlated and mispriced."
+   ],
+   "formulas": [
+    "Free bet EV = p_win × (odds-1) × stake"
+   ],
+   "warn": [],
+   "topic": "market",
+   "title": "Why Following Sharp Betting Advice Might Be a Mistake - Circles Off",
+   "url": "https://www.youtube.com/watch?v=NfYOcB_6WI8"
+  },
+  {
+   "id": "D6etZsBk5F0",
+   "q": 4,
+   "filler": 0.3,
+   "points": [
+    "A plain Poisson model has ~0% chance of beating today's markets; useful models take years and must compete with professionals.",
+    "Model types: Poisson, regression, Monte Carlo simulation, machine learning; team-based vs player-based.",
+    "Possession-by-possession simulation suits basketball; football has too many variables for that, so goal-rate models fit better."
+   ],
+   "rules": [
+    "Treat a basic Poisson as a learning tool and price checker, not a money-maker.",
+    "Pick a model type that fits the sport's scoring process."
+   ],
+   "warn": [],
+   "topic": "model",
+   "title": "My Honest Thoughts About Building Betting Models - Kie Millett",
+   "url": "https://www.youtube.com/watch?v=D6etZsBk5F0"
+  },
+  {
+   "id": "BJ7I76PlQJM",
+   "q": 4,
+   "filler": 0.3,
+   "points": [
+    "Python Poisson GLM on football-data.co.uk (HomeTeam, AwayTeam, FTHG, FTAG): each match entered twice (team as attacker, with home flag), goals ~ home + team + opponent.",
+    "Predict both lambdas, then build a score matrix up to max goals (default 10)."
+   ],
+   "rules": [
+    "Fit attack/defence/home advantage with a Poisson GLM rather than simple averages."
+   ],
+   "formulas": [
+    "log(λ) = home + attack_team + defence_opponent"
+   ],
+   "warn": [],
+   "topic": "model",
+   "title": "Football Match Prediction with the Poisson Model (Python) - ciao.football",
+   "url": "https://www.youtube.com/watch?v=BJ7I76PlQJM"
+  },
+  {
+   "id": "M1T0OlG3XEU",
+   "q": 4,
+   "filler": 0.4,
+   "points": [
+    "Exchanges/prediction markets have a counterparty and no account limits; the cap is liquidity.",
+    "Taker fees plus spread can make the price worse than -110 for casual bettors; makers (posting prices) get better terms.",
+    "A 52% opinion that is unbettable at a book can be bettable by posting your own price at 49-50 cents."
+   ],
+   "rules": [
+    "On exchanges, compare total cost (fee + spread) with bookmaker margin before choosing where to bet.",
+    "Post limit orders (be a maker) when your edge is small."
+   ],
+   "warn": [],
+   "topic": "pros",
+   "title": "Rufus Peabody: Prediction Markets and Sports Betting Analytics - Wharton",
+   "url": "https://www.youtube.com/watch?v=M1T0OlG3XEU"
+  },
+  {
+   "id": "rmyMp8aMkas",
+   "q": 4,
+   "filler": 0.4,
+   "points": [
+    "Odds are probabilities, not predictions: -110 both sides needs 52.4% to break even; -200 still loses 1 in 3.",
+    "Bettors lose because they think in absolutes (what will happen) instead of frequencies (how often)."
+   ],
+   "rules": [
+    "Before any bet, write the break-even probability of the price and your own probability."
+   ],
+   "formulas": [
+    "break-even p = 1/decimal_odds"
+   ],
+   "warn": [],
+   "topic": "pros",
+   "title": "The Worst Sports Bettors Fail To Understand This Concept - Circles Off",
+   "url": "https://www.youtube.com/watch?v=rmyMp8aMkas"
+  },
+  {
+   "id": "etYEMo4Hc6Q",
+   "q": 4,
+   "filler": 0.4,
+   "points": [
+    "'My model' has become a trust-me phrase; a real model must be tested, calibrated and compared to the market.",
+    "A model is useful only if its numbers beat the closing line over a meaningful sample."
+   ],
+   "rules": [
+    "Judge any model (including yours) by out-of-sample CLV and calibration, not by claims."
+   ],
+   "warn": [
+    "Most social-media 'models' are untested."
+   ],
+   "topic": "pros",
+   "title": "Most Models in Sports Betting Are Fake - Circles Off",
+   "url": "https://www.youtube.com/watch?v=etYEMo4Hc6Q"
+  },
+  {
+   "id": "1i58gsuG5-Q",
+   "q": 4,
+   "filler": 0.3,
+   "points": [
+    "The books with the softest lines limit the fastest; that is why soft books are valuable and short-lived for winners.",
+    "Limits are the real constraint on scaling, not finding edges; top-down services only work where you can still bet."
+   ],
+   "rules": [
+    "Rotate across soft books; spread volume to delay limits.",
+    "Plan bankroll growth around limits, not just edge."
+   ],
+   "warn": [],
+   "topic": "pros",
+   "title": "Sportsbook Limits and How To Beat Them - Circles Off",
+   "url": "https://www.youtube.com/watch?v=1i58gsuG5-Q"
+  },
+  {
+   "id": "1HabMeP0bww",
+   "q": 3,
+   "filler": 0.4,
+   "points": [
+    "Quarter lines split the stake: -0.25 = half on 0 (draw no bet) and half on -0.5; draw loses half the stake.",
+    "Asian handicap has lower margins than 1X2 and is preferred by professionals."
+   ],
+   "rules": [
+    "Prefer AH/totals at sharp books over 1X2 at soft books when margins are lower."
+   ],
+   "warn": [
+    "Broker promotion."
+   ],
+   "topic": "ah",
+   "title": "Asian Handicap Explained: Advanced Strategy - Bet In Asia",
+   "url": "https://www.youtube.com/watch?v=1HabMeP0bww"
+  },
+  {
+   "id": "19oL9n45nxY",
+   "q": 3,
+   "filler": 0.3,
+   "points": [
+    "Contrarian view: because individual sports-bet edges are small and uncertain (best ATS rates ~55% vs 52.4% break-even), confidence-weighted 'star' staking usually adds nothing.",
+    "Bettors who size up 'high confidence' picks rarely find those picks win more often when they audit them."
+   ],
+   "rules": [
+    "Audit your high-confidence bets separately; if they do not win more, flat-stake.",
+    "Flat staking is the safe default when you cannot measure your edge."
+   ],
+   "warn": [
+    "Overstates that Kelly 'never works' in sports; fractional Kelly on a measured edge is sound."
+   ],
+   "topic": "bankroll",
+   "title": "Kelly Criterion Explained (and Exposed) - JV Miller",
+   "url": "https://www.youtube.com/watch?v=19oL9n45nxY"
+  },
+  {
+   "id": "AQyy90pcLCo",
+   "q": 3,
+   "filler": 0.4,
+   "points": [
+    "Random or gut bettors expect about -4% to -5% long-run return; +EV bettors aim for +3% to +5% per bet.",
+    "Kelly maximises long-run growth but needs an EV estimate as input."
+   ],
+   "rules": [
+    "Expect realistic edges of 2-5%, not 20%."
+   ],
+   "warn": [],
+   "topic": "bankroll",
+   "title": "The Math Behind Bankroll Management - OddsJam",
+   "url": "https://www.youtube.com/watch?v=AQyy90pcLCo"
+  },
+  {
+   "id": "2Si72T23hdE",
+   "q": 3,
+   "filler": 0.4,
+   "points": [
+    "Even with a 4% edge (54% win rate near even money), long losing weeks are normal.",
+    "Positive variance periods will be followed by negative ones; expect them."
+   ],
+   "rules": [
+    "Do not change your method after a short losing run if CLV is still positive."
+   ],
+   "warn": [
+    "Affiliate promotion."
+   ],
+   "topic": "bankroll",
+   "title": "Variance - How To Handle It - Juiced Bets",
+   "url": "https://www.youtube.com/watch?v=2Si72T23hdE"
+  },
+  {
+   "id": "SY2EkeW-hHo",
+   "q": 3,
+   "filler": 0.3,
+   "points": [
+    "Back-test football strategies with reusable, parameterised filters (e.g. team over 1.5 goals in minutes 1-45) and verify counts by hand.",
+    "Example: Man City home games over 1.5 first-half goals 66.7% vs Celtic 25% in the sample."
+   ],
+   "rules": [
+    "Check a filter's results manually on a few matches before trusting a back-test.",
+    "Test significance (p-value) before believing a strategy."
+   ],
+   "warn": [
+    "Small samples per team."
+   ],
+   "topic": "bankroll",
+   "title": "How to Prove Your Football Betting Strategy Works (P-Value) - Lessons In Logic",
+   "url": "https://www.youtube.com/watch?v=SY2EkeW-hHo"
+  },
+  {
+   "id": "IfJgC7A494Y",
+   "q": 3,
+   "filler": 0.6,
+   "points": [
+    "Fewer than 2% of bettors win by 'frontal assault' (originating numbers on main markets).",
+    "Pricing derivative markets off sharp parent lines (main spread/total) is a more realistic edge than originating."
+   ],
+   "rules": [
+    "Use sharp main-market lines to price derivative markets (halves, team totals, props)."
+   ],
+   "warn": [],
+   "topic": "bankroll",
+   "title": "500+ Bets Later: Edges, EV, ROI - Good JuJu Bets",
+   "url": "https://www.youtube.com/watch?v=IfJgC7A494Y"
+  },
+  {
+   "id": "MIt4eDodTRs",
+   "q": 3,
+   "filler": 0.2,
+   "points": [
+    "Pinnacle panel: CLV early vs late season differs only marginally; treat it the same all season.",
+    "Late in a season books sometimes cut limits, so mid-season closing lines are often the most efficient.",
+    "Early season there is more disagreement and less data, so failing to beat the close early is less alarming."
+   ],
+   "rules": [
+    "Weight CLV equally across the season; be more tolerant early in the season."
+   ],
+   "warn": [],
+   "topic": "clv",
+   "title": "The BEST Way To Measure CLV - Pinnacle",
+   "url": "https://www.youtube.com/watch?v=MIt4eDodTRs"
+  },
+  {
+   "id": "R13xpBeTP0E",
+   "q": 3,
+   "filler": 0.2,
+   "points": [
+    "CLV is like comparing the price you paid for a stock with the closing price.",
+    "Bookmakers use consistent positive CLV as the main signal for limiting an account."
+   ],
+   "rules": [
+    "Expect limits at soft books if you consistently beat the close."
+   ],
+   "warn": [],
+   "topic": "clv",
+   "title": "What is Closing Line Value - Circles Off",
+   "url": "https://www.youtube.com/watch?v=R13xpBeTP0E"
+  },
+  {
+   "id": "7hkLi0l3DjQ",
+   "q": 3,
+   "filler": 0.25,
+   "points": [
+    "Example: betting -4 when the spread closes -6 is +2 points of CLV."
+   ],
+   "rules": [
+    "Aim to beat the closing line as often as possible; record it for every bet."
+   ],
+   "warn": [],
+   "topic": "clv",
+   "title": "Closing Line Value Explained - OddsJam",
+   "url": "https://www.youtube.com/watch?v=7hkLi0l3DjQ"
+  },
+  {
+   "id": "eFd_LWmH2bQ",
+   "q": 3,
+   "filler": 0.25,
+   "points": [
+    "Lines barely move in the last 10 minutes; most CLV comes from betting early in the week when numbers are softer.",
+    "Betting early also risks negative CLV when the line moves against you."
+   ],
+   "rules": [
+    "Bet early only if you have a reason (model or information); otherwise bet near the close at the best price."
+   ],
+   "warn": [
+    "Says beating the close 'guarantees' long-term profit: overstated."
+   ],
+   "topic": "clv",
+   "title": "CLV Explained: How to Beat the Market - Outlier",
+   "url": "https://www.youtube.com/watch?v=eFd_LWmH2bQ"
+  },
+  {
+   "id": "CMYacWc27pI",
+   "q": 3,
+   "filler": 0.4,
+   "points": [
+    "CLV is a better measure of a bet's quality than whether it won.",
+    "Example football team-total over 1.5 placed at +190 compared to Pinnacle's close."
+   ],
+   "rules": [
+    "Review CLV of bets daily, not just wins/losses."
+   ],
+   "warn": [
+    "Tool promotion."
+   ],
+   "topic": "clv",
+   "title": "Understanding CLV - 8rainbets",
+   "url": "https://www.youtube.com/watch?v=CMYacWc27pI"
+  },
+  {
+   "id": "m3wVQHqh34w",
+   "q": 3,
+   "filler": 0.3,
+   "points": [
+    "'Bet early' only works if you have a model to know whether the opening number is wrong.",
+    "The opening line and the closing line are the two most important reference points; late, subtle moves at sharp books are usually sharp money."
+   ],
+   "rules": [
+    "Without a model, do not bet openers; use top-down near the close."
+   ],
+   "warn": [],
+   "topic": "clv",
+   "title": "How to beat the closing line - MGCovers",
+   "url": "https://www.youtube.com/watch?v=m3wVQHqh34w"
+  },
+  {
+   "id": "PR9vChs1pBo",
+   "q": 3,
+   "filler": 0.3,
+   "points": [
+    "When a soft book's price is an outlier against Pinnacle and the market, the soft book is usually the one that is wrong.",
+    "Pinnacle is sharpest because it takes high limits from winning bettors and uses their bets to correct its lines quickly.",
+    "A direct arbitrage against Pinnacle is a strong signal that the soft side is +EV."
+   ],
+   "rules": [
+    "Treat a soft book that is far from Pinnacle and the rest of the market as mispriced, not Pinnacle."
+   ],
+   "warn": [
+    "Tool promotion."
+   ],
+   "topic": "devig",
+   "title": "Why is Pinnacle Sportsbook True - OddsJam",
+   "url": "https://www.youtube.com/watch?v=PR9vChs1pBo"
+  },
+  {
+   "id": "u86ZiBOIfj8",
+   "q": 3,
+   "filler": 0.4,
+   "points": [
+    "Example: getting +130 when the no-vig price is +116 pays about 14 cents per dollar more than fair."
+   ],
+   "rules": [
+    "Compare your price to the no-vig price, never to the raw price of another book."
+   ],
+   "warn": [
+    "Sales pitch for a tool."
+   ],
+   "topic": "devig",
+   "title": "What are No-Vig Odds - OddsJam",
+   "url": "https://www.youtube.com/watch?v=u86ZiBOIfj8"
+  },
+  {
+   "id": "6mTvAjmF2-A",
+   "q": 3,
+   "filler": 0.5,
+   "points": [
+    "Key numbers matter: in the NFL ~15% of games end by exactly 3 points vs a few % by 2, so the price of moving across 3 is worth far more than across 2.",
+    "Former Susquehanna trader: hedging across books/exchanges (e.g. -2.5 at one venue vs +3.5 at another) can be profitable even after juice when it captures a key number."
+   ],
+   "rules": [
+    "Value half-points by the historical frequency of the exact margin, not linearly."
+   ],
+   "warn": [],
+   "topic": "ev",
+   "title": "I Taught a Sports Betting Class at Stanford - Alex Monahan",
+   "url": "https://www.youtube.com/watch?v=6mTvAjmF2-A"
+  },
+  {
+   "id": "akXoUJAsS1g",
+   "q": 3,
+   "filler": 0.4,
+   "points": [
+    "A positive-EV bettor can have a losing win/loss record and still a ~10% ROI because many bets are at plus-money prices.",
+    "Use market consensus of sharp books on a player prop as the fair line, then bet DFS/exchange prices that beat it.",
+    "Recent 'last 5 games' form does not predict props; market consensus does."
+   ],
+   "rules": [
+    "Judge yourself on ROI and CLV, not win rate.",
+    "Use sharp-book consensus, not recent form, as the fair price."
+   ],
+   "warn": [
+    "Promotes a paid tool."
+   ],
+   "topic": "ev",
+   "title": "Positive EV Betting: The Math Behind My Profits - Upside Tools",
+   "url": "https://www.youtube.com/watch?v=akXoUJAsS1g"
+  },
+  {
+   "id": "ANFyrQro5Pw",
+   "q": 3,
+   "filler": 0.4,
+   "points": [
+    "Every book's price is a data point on fair odds; scanning the market can reveal 30+ cent differences on the same prop (+120 vs -115).",
+    "Books earn the vig like a broker's bid/ask spread: equal action on both sides at -115 nets the book ~$15 per $230 taken."
+   ],
+   "rules": [
+    "Always scan all available books before placing a bet; take the best price."
+   ],
+   "warn": [
+    "US-market specific; income claims."
+   ],
+   "topic": "ev",
+   "title": "Five Formulas to Make Money Sports Betting - OddsJam Edge",
+   "url": "https://www.youtube.com/watch?v=ANFyrQro5Pw"
+  },
+  {
+   "id": "JiD9dqUYalQ",
+   "q": 3,
+   "filler": 0.2,
+   "points": [
+    "EV is the probability-weighted average of all outcomes; single results rarely equal EV.",
+    "Express stakes in units so EV comparisons are independent of bankroll size."
+   ],
+   "rules": [
+    "Track results in units, not currency."
+   ],
+   "formulas": [
+    "EV = sum(p_i * payoff_i)"
+   ],
+   "warn": [],
+   "topic": "ev",
+   "title": "How To Calculate Expected Value (Worked Examples) - Value Bet",
+   "url": "https://www.youtube.com/watch?v=JiD9dqUYalQ"
+  },
+  {
+   "id": "okmH849aea4",
+   "q": 3,
+   "filler": 0.3,
+   "points": [
+    "The sharp bookmaker's closing line is treated as the most accurate estimate of true probability; beating it is the practical test of EV.",
+    "Outcomes converge to probabilities only over thousands of trials; 20 losses in a row are possible at 50%."
+   ],
+   "rules": [
+    "Use the sharp closing line to measure whether your bets had positive EV."
+   ],
+   "warn": [
+    "Promotes Trademate tool."
+   ],
+   "topic": "ev",
+   "title": "What is Expected Value in Sports Betting? - Trademate Sports",
+   "url": "https://www.youtube.com/watch?v=okmH849aea4"
+  },
+  {
+   "id": "eY2WLBvv0DE",
+   "q": 3,
+   "filler": 0.3,
+   "points": [
+    "Example: draw at 2.8 with lower true probability gives EV -0.23 per 1 unit; at 4.0 it would be +EV.",
+    "Betting exchanges have no margin (commission on winnings instead) and are priced by sharp money, so they are a good fair-price reference near kick-off.",
+    "+EV betting is compared with arbitrage: +EV accepts variance for higher long-run return; arbitrage locks small certain profit but triggers limits faster."
+   ],
+   "rules": [
+    "Use exchange mid-price or Pinnacle near kick-off as fair price for football."
+   ],
+   "warn": [
+    "Promotes a paid tool."
+   ],
+   "topic": "ev",
+   "title": "What is Positive EV Sports Betting Strategy - Caan Berry",
+   "url": "https://www.youtube.com/watch?v=eY2WLBvv0DE"
+  },
+  {
+   "id": "s2ObV2OrJmo",
+   "q": 3,
+   "filler": 0.35,
+   "points": [
+    "Fair odds come from removing the juice from a sharp market: Pinnacle -151/+124 devigs to about -135/+135.",
+    "A sportsbook's two-way price is like a bid/ask spread; the size of the spread (here 27 cents) is the cost you pay."
+   ],
+   "rules": [
+    "Only bet when your price beats the sharp book's no-vig price."
+   ],
+   "warn": [
+    "Tool promotion."
+   ],
+   "topic": "ev",
+   "title": "5 Sports Betting Formulas Every Bettor Should Know - Bet The Math",
+   "url": "https://www.youtube.com/watch?v=s2ObV2OrJmo"
+  },
+  {
+   "id": "XZvXWVztJoY",
+   "q": 3,
+   "filler": 0.35,
+   "points": [
+    "Sports betting skill is pricing knowledge, not sports knowledge.",
+    "Promotions and odds boosts at soft books can give 10-15% edges, much larger than blackjack card counting (~2%), but get accounts limited quickly.",
+    "Hedging a big promo bet trades EV for certainty."
+   ],
+   "rules": [
+    "Use promotions and boosts for +EV but expect limits."
+   ],
+   "warn": [
+    "Largely about US promos; football relevance limited."
+   ],
+   "topic": "ev",
+   "title": "What Everyone Gets Wrong About Gambling on Sports - Extranet Shaquille",
+   "url": "https://www.youtube.com/watch?v=XZvXWVztJoY"
+  },
+  {
+   "id": "seXJc1fgE2Q",
+   "q": 3,
+   "filler": 0.5,
+   "points": [
+    "Only about 2% of bettors win long term; ~80% think they win because they do not keep records.",
+    "There is no such thing as a lucky or unlucky person; streaks are variance.",
+    "Operational speed matters: the number of edges you can bet is limited by time, so tools that save time raise profit.",
+    "Understand why each book moves: does it copy another book, which sports it knows, what limits it takes."
+   ],
+   "rules": [
+    "Keep full records of every bet.",
+    "Study each book's behaviour (who copies whom, limits)."
+   ],
+   "warn": [
+    "Long course with heavy self-promotion."
+   ],
+   "topic": "ev",
+   "title": "Six-Figure Sports Betting (Full Course) - Risk Takers Podcast",
+   "url": "https://www.youtube.com/watch?v=seXJc1fgE2Q"
+  },
+  {
+   "id": "JTuDYc_YKNE",
+   "q": 3,
+   "filler": 0.2,
+   "points": [
+    "Top-down works because books follow the market makers (Pinnacle) after sharp or syndicate money moves them.",
+    "It needs speed and accounts at many books; small bankrolls spread across books are a constraint."
+   ],
+   "rules": [
+    "Have accounts at several books to catch stale prices."
+   ],
+   "warn": [],
+   "topic": "market",
+   "title": "Top-Down Betting Explained - Pinnacle",
+   "url": "https://www.youtube.com/watch?v=JTuDYc_YKNE"
+  },
+  {
+   "id": "7uugQiAQKVc",
+   "q": 3,
+   "filler": 0.3,
+   "points": [
+    "Lines are softest early and tightest right before kick-off.",
+    "Bet splits: tickets (%) vs handle (%); when many tickets but less money sit on one side, the money side is usually the informed side.",
+    "Reverse line movement example: 58% tickets on Baltimore, 64% money on Indy, line 4 to 3.5 toward Indy."
+   ],
+   "rules": [
+    "Look for ticket/handle discrepancies and check whether the line moved with the money.",
+    "With an edge, bet early; without one, wait for the efficient price."
+   ],
+   "warn": [
+    "Betting splits data quality varies by site."
+   ],
+   "topic": "market",
+   "title": "How to Read the Sports Betting Market Like a PRO - James Skrmetta",
+   "url": "https://www.youtube.com/watch?v=7uugQiAQKVc"
+  },
+  {
+   "id": "Vy2yMyd_fHQ",
+   "q": 3,
+   "filler": 0.3,
+   "points": [
+    "Books move lines to balance liability when money piles on one side (TCU -6.5 to -9.5).",
+    "If most tickets and money are on one side but the line barely moves or moves the other way, that is a lean to the other side (reverse line movement)."
+   ],
+   "rules": [
+    "Line moving against heavy public money is a signal worth checking."
+   ],
+   "warn": [
+    "Bet-split sources are not fully transparent."
+   ],
+   "topic": "market",
+   "title": "How to Read an Odds Screen: Line Movement & RLM - MGCovers",
+   "url": "https://www.youtube.com/watch?v=Vy2yMyd_fHQ"
+  },
+  {
+   "id": "Iu1JgQJXUWU",
+   "q": 3,
+   "filler": 0.6,
+   "points": [
+    "Andrew Mack (Statistical Sports Models in Excel): you can build a working model in Excel, then move to R/Python/Stan for Bayesian models."
+   ],
+   "rules": [
+    "Start simple (Excel/Poisson), validate, then add complexity."
+   ],
+   "warn": [
+    "Sponsor segment."
+   ],
+   "topic": "model",
+   "title": "How To Build A Successful Sports Betting Model In 2025 - Circles Off",
+   "url": "https://www.youtube.com/watch?v=Iu1JgQJXUWU"
+  },
+  {
+   "id": "TpUUcXIyBYw",
+   "q": 3,
+   "filler": 0.4,
+   "points": [
+    "Use the Poisson PMF for exact goal counts and the CDF for under/over totals."
+   ],
+   "rules": [
+    "Over 2.5 = 1 - CDF(2, λ_total)."
+   ],
+   "formulas": [
+    "P(goals ≤ k) = CDF(k, λ)"
+   ],
+   "warn": [
+    "Promotional framing of 'winning bets'."
+   ],
+   "topic": "model",
+   "title": "Football Goals Prediction with the Poisson Model - ciao.football",
+   "url": "https://www.youtube.com/watch?v=TpUUcXIyBYw"
+  },
+  {
+   "id": "vg5BxFCdYnE",
+   "q": 3,
+   "filler": 0.3,
+   "points": [
+    "Excel attack rating = (team goals for / matches) / league average goals; defence rating = (goals against / matches) / league average; attack >1 good, defence <1 good.",
+    "Expected goals for a match-up = attack × opponent defence × league average (home/away splits)."
+   ],
+   "rules": [
+    "Use separate home and away averages for better ratings."
+   ],
+   "formulas": [
+    "λ_home = Att_home × Def_away × avg_home_goals"
+   ],
+   "warn": [],
+   "topic": "model",
+   "title": "Project Football Matches with Poisson in Excel - Excel LADZ",
+   "url": "https://www.youtube.com/watch?v=vg5BxFCdYnE"
+  },
+  {
+   "id": "E6WusHLjJyM",
+   "q": 3,
+   "filler": 0.4,
+   "points": [
+    "Prediction approaches: statistical (Poisson, ordered probit), machine learning / probabilistic graphical models, rating systems (Elo, pi-ratings).",
+    "A model trained on many leagues can still predict a league it never saw (Soccer Prediction Challenge evidence)."
+   ],
+   "rules": [
+    "Compare model families on the same out-of-sample data (log-loss / RPS)."
+   ],
+   "warn": [],
+   "topic": "model",
+   "title": "Football Prediction Models - Statistical, ML and Rating - Quant Channel",
+   "url": "https://www.youtube.com/watch?v=E6WusHLjJyM"
+  },
+  {
+   "id": "K7Kvpogk2jY",
+   "q": 3,
+   "filler": 0.3,
+   "points": [
+    "Monte Carlo: simulate 100,000 games from the two lambdas to get 1X2, totals, BTTS, handicaps.",
+    "Compare fair odds (1/p) with bookmaker odds to find value, e.g. model AH -2.5 at 72.5% (fair 1.38) vs offered 2.00."
+   ],
+   "rules": [
+    "If the model disagrees massively with the market, suspect the model first (team news, data errors) before betting."
+   ],
+   "warn": [
+    "Huge 'value' vs market usually means model error."
+   ],
+   "topic": "model",
+   "title": "Poisson Model Test - Checking how well it predicts - Quant Channel",
+   "url": "https://www.youtube.com/watch?v=K7Kvpogk2jY"
+  },
+  {
+   "id": "krGByrd20vY",
+   "q": 3,
+   "filler": 0.5,
+   "points": [
+    "Spanky (pro since 2003): edges and accounts never last; always assume your edge is ending and keep searching.",
+    "Prefer long-term, slowly extractable edges over short-lived quick scores."
+   ],
+   "rules": [
+    "Re-validate your edge regularly; track when it decays (CLV falling)."
+   ],
+   "warn": [],
+   "topic": "pros",
+   "title": "Spanky on How to Get GREAT Sports Betting Info - Risk Takers",
+   "url": "https://www.youtube.com/watch?v=krGByrd20vY"
+  },
+  {
+   "id": "_XgQBjoATgc",
+   "q": 3,
+   "filler": 0.5,
+   "points": [
+    "Calibration matters: if you expect something 70% of the time it must happen ~70% of the time.",
+    "One genuine information advantage can create a sustainable edge."
+   ],
+   "rules": [
+    "Check model calibration (predicted vs observed frequency) by probability bucket."
+   ],
+   "warn": [
+    "The 'information' meant is public-data speed/quality; insider info is illegal and excluded."
+   ],
+   "topic": "pros",
+   "title": "Secrets To Becoming A Successful Sports Betting Trader - Circles Off",
+   "url": "https://www.youtube.com/watch?v=_XgQBjoATgc"
+  },
+  {
+   "id": "2jRrmNaudHU",
+   "q": 3,
+   "filler": 0.4,
+   "points": [
+    "Pros: treat betting as a business, not a hobby; steady work over big bets.",
+    "Challenge your own ideas (think as the other side); follow injury news closely; share sweats to manage stress."
+   ],
+   "rules": [
+    "Write down the counter-argument before each bet.",
+    "Keep a business routine: logging, review, fixed staking."
+   ],
+   "warn": [],
+   "topic": "pros",
+   "title": "What Pro Sports Bettors Do Differently - Circles Off",
+   "url": "https://www.youtube.com/watch?v=2jRrmNaudHU"
+  },
+  {
+   "id": "cytIaFsn434",
+   "q": 3,
+   "filler": 0.5,
+   "points": [
+    "A top bettor's multi-million loss: handle losses by re-evaluating process (CLV, adverse selection), not by panic.",
+    "Adverse selection: when you get filled big, the other side may know more."
+   ],
+   "rules": [
+    "After a big loss, check CLV and whether large fills were adversely selected before changing the method."
+   ],
+   "warn": [],
+   "topic": "pros",
+   "title": "This Pro Bettor Lost $4M - Circles Off",
+   "url": "https://www.youtube.com/watch?v=cytIaFsn434"
+  },
+  {
+   "id": "310_eW0hUqQ",
+   "q": 3,
+   "filler": 0.4,
+   "points": [
+    "xG history: Pollard & Reep (1997) used logistic regression on shot features to estimate goal probability; modern xG uses shot location, angle, body part, assist type."
+   ],
+   "rules": [],
+   "formulas": [
+    "xG(shot) = logistic(β·features)"
+   ],
+   "warn": [],
+   "topic": "xg",
+   "title": "The Ultimate Guide to Expected Goals - Friends of Tracking",
+   "url": "https://www.youtube.com/watch?v=310_eW0hUqQ"
+  },
+  {
+   "id": "DsUYWsis46k",
+   "q": 2,
+   "filler": 0.8,
+   "points": [
+    "Podcast intro is mostly banter; the topic is converting claims to probabilities and bankroll sizing."
+   ],
+   "rules": [
+    "Translate any claim ('I'd win 1 in 100') into a probability before judging it."
+   ],
+   "warn": [
+    "Low information density in the readable part."
+   ],
+   "topic": "bankroll",
+   "title": "Bankroll Management, Kelly, Evaluating Picks - Circles Off",
+   "url": "https://www.youtube.com/watch?v=DsUYWsis46k"
+  },
+  {
+   "id": "a2X_BJ3d68U",
+   "q": 2,
+   "filler": 0.3,
+   "points": [
+    "Contrarian view: a modeller argues CLV is overrated for a model bettor, but shows small samples (24-15, 16-7) that are mostly variance."
+   ],
+   "rules": [
+    "Do not trust a model on 40 bets; build a historical database and backtest at least a season."
+   ],
+   "warn": [
+    "Small-sample results presented as model proof."
+   ],
+   "topic": "clv",
+   "title": "Why CLV & the Point Spread Are Overrated - MGCovers",
+   "url": "https://www.youtube.com/watch?v=a2X_BJ3d68U"
+  },
+  {
+   "id": "ybxQF8CKfas",
+   "q": 2,
+   "filler": 0.5,
+   "points": [
+    "Commercial 'fair lines' are usually weighted averages of several sharp books, not just Pinnacle."
+   ],
+   "rules": [
+    "Build your fair price from a weighted blend of sharp books when Pinnacle alone is thin."
+   ],
+   "warn": [
+    "Tool promotion."
+   ],
+   "topic": "devig",
+   "title": "Understanding No-Vig Odds - 8rainbets",
+   "url": "https://www.youtube.com/watch?v=ybxQF8CKfas"
+  },
+  {
+   "id": "62hIbH_kUUI",
+   "q": 2,
+   "filler": 0.6,
+   "points": [
+    "Standard -110/-110 two-way market implies 52.4% each: the book's margin is the gap above 100%.",
+    "+EV = betting a price whose implied probability is lower than the true probability; outcome of single bets is irrelevant."
+   ],
+   "rules": [
+    "Never call +EV 'guaranteed': it is only positive on average over a large sample."
+   ],
+   "warn": [
+    "Claims of 'mathematically guaranteed' profit and big income testimonials (sales framing)."
+   ],
+   "topic": "ev",
+   "title": "How I Made $100,000 Betting on Sports (+EV Explained) - Beat The Sportsbooks",
+   "url": "https://www.youtube.com/watch?v=62hIbH_kUUI"
+  },
+  {
+   "id": "QJ0xHg_UfzY",
+   "q": 2,
+   "filler": 0.4,
+   "points": [
+    "At -110/-110 each bet risks 10 to win ~9.09, so a 50% bettor loses ~4.5% of turnover."
+   ],
+   "rules": [
+    "Break-even at -110 is 52.38%; anything less loses long term."
+   ],
+   "formulas": [
+    "Break-even % = 1 / decimal odds"
+   ],
+   "warn": [],
+   "topic": "ev",
+   "title": "What is Expected Value (+EV) - Why the Math Works - DJ Riley",
+   "url": "https://www.youtube.com/watch?v=QJ0xHg_UfzY"
+  },
+  {
+   "id": "W7Xq_Tx184k",
+   "q": 2,
+   "filler": 0.6,
+   "points": [
+    "A one-month +EV challenge with a 2.75% minimum edge filter showed the large swings even with positive CLV.",
+    "Bets can beat the closing line and still lose; that is expected."
+   ],
+   "rules": [
+    "Do not risk a large share of the bankroll early in a challenge; variance can wipe it out."
+   ],
+   "warn": [
+    "Risked ~40% of bankroll on day one: bad practice."
+   ],
+   "topic": "ev",
+   "title": "I Tried +EV Betting For A Month - Guy Boston Sports",
+   "url": "https://www.youtube.com/watch?v=W7Xq_Tx184k"
+  },
+  {
+   "id": "ZdvF27j8H2E",
+   "q": 2,
+   "filler": 0.5,
+   "points": [
+    "An efficient closing market is smarter than any individual; Pinnacle is the market maker for many leagues, Circa for some US college markets."
+   ],
+   "rules": [
+    "Know the market maker for each sport."
+   ],
+   "warn": [
+    "Sells picks."
+   ],
+   "topic": "market",
+   "title": "What Is The Top Down Method - BTB Analytics",
+   "url": "https://www.youtube.com/watch?v=ZdvF27j8H2E"
+  },
+  {
+   "id": "dH1aAt_6uM8",
+   "q": 2,
+   "filler": 0.5,
+   "points": [
+    "Late large moves before kick-off can reveal where professional money went; copy only at the best price.",
+    "Pattern-based edges are kept secret; expect small edges (about 2%, ~56% win rate)."
+   ],
+   "rules": [
+    "If you follow sharp moves, bet the same side at the best soft price before it adjusts."
+   ],
+   "warn": [
+    "Selling picks package ($500)."
+   ],
+   "topic": "market",
+   "title": "Using Line Movement to Figure Out What Sharps Bet - Sports Betting Education",
+   "url": "https://www.youtube.com/watch?v=dH1aAt_6uM8"
+  },
+  {
+   "id": "vwaCvFlv2lw",
+   "q": 2,
+   "filler": 0.7,
+   "points": [
+    "Betfair data science meetup: free form and price datasets and tutorials exist for building soccer models; exchange automation is the step after a working model."
+   ],
+   "rules": [
+    "Use public historical price datasets to back-test before automating anything."
+   ],
+   "warn": [],
+   "topic": "model",
+   "title": "Betfair Analytical Meet-Up: Soccer Modelling",
+   "url": "https://www.youtube.com/watch?v=vwaCvFlv2lw"
+  },
+  {
+   "id": "1aODRRc4kUw",
+   "q": 2,
+   "filler": 0.7,
+   "points": [
+    "Rufus Peabody (pro bettor): tools that convert prices (e.g. -3 -115 vs ML -147) help compare markets; education over picks."
+   ],
+   "rules": [
+    "Use price-conversion tools to compare equivalent markets (handicap vs moneyline) before betting."
+   ],
+   "warn": [],
+   "topic": "pros",
+   "title": "How to become a sharp sports bettor w/ Rufus Peabody",
+   "url": "https://www.youtube.com/watch?v=1aODRRc4kUw"
+  },
+  {
+   "id": "BBH9rZ3lE6Y",
+   "q": 2,
+   "filler": 0.7,
+   "points": [
+    "Rufus Peabody started by attacking smaller markets (derivatives, props) before main markets; built a baseball model from academic work on psychological inefficiencies."
+   ],
+   "rules": [
+    "Start with less efficient, smaller markets where limits are lower but pricing is weaker."
+   ],
+   "warn": [],
+   "topic": "pros",
+   "title": "Using Data to Find Angles with Rufus Peabody - SumerSports",
+   "url": "https://www.youtube.com/watch?v=BBH9rZ3lE6Y"
+  },
+  {
+   "id": "Rnpc_jemm10",
+   "q": 2,
+   "filler": 0.7,
+   "points": [
+    "Former sportsbook trader interview: traders watch patterns that flag sharp accounts; behaviour (not just results) gets bettors limited."
+   ],
+   "rules": [],
+   "warn": [
+    "Readable part is mostly intro."
+   ],
+   "topic": "pros",
+   "title": "Former Sportsbook Trader Explains How to Beat the Books - Circles Off",
+   "url": "https://www.youtube.com/watch?v=Rnpc_jemm10"
+  },
+  {
+   "id": "x50poL3Uv-A",
+   "q": 2,
+   "filler": 0.7,
+   "points": [
+    "Betting is measuring the same thing with a finer ruler than the counterparty; niche markets (e.g. props) can hold sustainable edges if specialised."
+   ],
+   "rules": [
+    "Specialise in one market/league where you can be more precise than the bookmaker."
+   ],
+   "warn": [],
+   "topic": "pros",
+   "title": "How To Find An Edge, Scale It & Stay In Your Lane - Circles Off",
+   "url": "https://www.youtube.com/watch?v=x50poL3Uv-A"
+  },
+  {
+   "id": "DbKDfPzPQQk",
+   "q": 2,
+   "filler": 0.8,
+   "points": [
+    "Joseph Buchdahl academic talk on how to win betting (readable part is mostly intro); his known thesis: bookmaker prices (Pinnacle) are efficient, edges are small and must be tested statistically."
+   ],
+   "rules": [
+    "Test any claimed edge for statistical significance against the efficient (Pinnacle) price."
+   ],
+   "warn": [],
+   "topic": "pros",
+   "title": "How to win betting on horses and sports - Joseph Buchdahl (Gambling Journal Club)",
+   "url": "https://www.youtube.com/watch?v=DbKDfPzPQQk"
+  },
+  {
+   "id": "S83xIWExUbI",
+   "q": 2,
+   "filler": 0.7,
+   "points": [
+    "Ex-bookmaker trader: one big punter can wipe out a book's profit on an event; books manage liability, not only probability."
+   ],
+   "rules": [],
+   "warn": [],
+   "topic": "pros",
+   "title": "The Sharp Betting Method with David Hipkin - Smart Betting Club",
+   "url": "https://www.youtube.com/watch?v=S83xIWExUbI"
+  },
+  {
+   "id": "7ZZR9xVQUWo",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "ah",
+   "title": "Asian Handicap Betting Strategy - Caan Berry",
+   "url": "https://www.youtube.com/watch?v=7ZZR9xVQUWo"
+  },
+  {
+   "id": "1vYOBCNZY9A",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "bankroll",
+   "title": "Bankroll Management, Kelly and Best Way to Make Money - OddsJam",
+   "url": "https://www.youtube.com/watch?v=1vYOBCNZY9A"
+  },
+  {
+   "id": "lsuMuGZRtSQ",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "market",
+   "title": "Head Bookmaker at FanDuel: why lines move - Hammer Dahn",
+   "url": "https://www.youtube.com/watch?v=lsuMuGZRtSQ"
+  },
+  {
+   "id": "24e_Z4WHR48",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "model",
+   "title": "Predict the Outcome of Football Matches Using this Model - Kie Millett",
+   "url": "https://www.youtube.com/watch?v=24e_Z4WHR48"
+  },
+  {
+   "id": "ojUBRuBwE7s",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "model",
+   "title": "Forecast Football Matches With ELO in Excel - Excel LADZ",
+   "url": "https://www.youtube.com/watch?v=ojUBRuBwE7s"
+  },
+  {
+   "id": "Hv1DQtxPraU",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "model",
+   "title": "Using Historical Data To Predict Sports Results - Bet Angel",
+   "url": "https://www.youtube.com/watch?v=Hv1DQtxPraU"
+  },
+  {
+   "id": "-5HNzhnJN8Y",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Fetch blocked (403)",
+   "topic": "pros",
+   "title": "The life of a professional bettor - Rufus Peabody (Pinnacle)",
+   "url": "https://www.youtube.com/watch?v=-5HNzhnJN8Y"
+  },
+  {
+   "id": "ZFRtq-4OEW0",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "pros",
+   "title": "Gambling With an Edge - Spanky",
+   "url": "https://www.youtube.com/watch?v=ZFRtq-4OEW0"
+  },
+  {
+   "id": "0kDqaWvQNcw",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "pros",
+   "title": "Why Spanky Left Wall Street For Sports Betting - Circles Off",
+   "url": "https://www.youtube.com/watch?v=0kDqaWvQNcw"
+  },
+  {
+   "id": "2NSnFL8TbIU",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "pros",
+   "title": "What Happens If You Win Too Much - Unabated",
+   "url": "https://www.youtube.com/watch?v=2NSnFL8TbIU"
+  },
+  {
+   "id": "3FpV-iOXvQo",
+   "q": 1,
+   "filler": 0.9,
+   "points": [
+    "Business story of a picks seller; no betting method content in readable part."
+   ],
+   "rules": [],
+   "warn": [
+    "Tout business promotion."
+   ],
+   "topic": "pros",
+   "title": "From Data Scientist to Pro Sports Bettor - DubClub",
+   "url": "https://www.youtube.com/watch?v=3FpV-iOXvQo"
+  },
+  {
+   "id": "wHOgINJ5g54",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "xg",
+   "title": "How to Build An Expected Goals Model 2 - Friends of Tracking",
+   "url": "https://www.youtube.com/watch?v=wHOgINJ5g54"
+  },
+  {
+   "id": "PaqCgKgAsmU",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "xg",
+   "title": "How to use xG when betting or trading football - Bet Angel",
+   "url": "https://www.youtube.com/watch?v=PaqCgKgAsmU"
+  },
+  {
+   "id": "pKRkrsR2bZg",
+   "q": 1,
+   "filler": 1.0,
+   "points": [],
+   "rules": [],
+   "warn": [],
+   "skip": "Transcript unavailable",
+   "topic": "xg",
+   "title": "How to bet on football using xG - bettingexpert academy",
+   "url": "https://www.youtube.com/watch?v=pKRkrsR2bZg"
+  }
+ ]
+}

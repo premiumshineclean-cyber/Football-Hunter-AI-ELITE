@@ -1,0 +1,5 @@
+{"standings":[
+ {"type":"TOTAL","table":[
+  {"position":1,"team":{"id":57,"name":"Arsenal FC"},"playedGames":15,"won":11,"draw":3,"lost":1,"points":36,"goalsFor":30,"goalsAgainst":9},
+  {"position":2,"team":{"id":65,"name":"Manchester City FC"},"playedGames":15,"won":10,"draw":2,"lost":3,"points":32,"goalsFor":33,"goalsAgainst":15}]},
+ {"type":"HOME","table":[]}]}

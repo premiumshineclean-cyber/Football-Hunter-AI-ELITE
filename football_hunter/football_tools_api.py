@@ -137,26 +137,32 @@ def odds_calculator(
     if not 2 <= len(prices) <= 3 or any(not math.isfinite(x) or x <= 1.0 for x in prices):
         return {"error": "give 2 or 3 decimal odds, each greater than 1"}
     fair = O.devig(prices, method)
-    out = {"method": method, "margin": round(O.margin(prices), 6),
+    out = {"method": method, "margin": round(O.overround(prices), 6),
            "outcomes": [{"odds": o, "fair_probability": round(q, 6), "fair_odds": round(1 / q, 4)}
                         for o, q in zip(prices, fair)]}
     if p is not None:
-        stake = O.suggested_stake(p, prices[0], bankroll)
-        out["first_outcome"] = {"probability": p, "ev": round(O.expected_value(p, prices[0]), 6),
-                                "full_kelly": round(stake.full_kelly, 6), "stake": stake.amount,
-                                "capped_by": stake.capped_by}
+        ev, full = O.ev(prices[0], p), O.kelly_fraction(prices[0], p)
+        # football/tools/odds.stake: quarter Kelly, at most 2 % of the bankroll, no bet under 2 % EV
+        out["first_outcome"] = {"probability": p, "ev": round(ev, 6), "full_kelly": round(full, 6),
+                                "stake": O.stake(prices[0], p, bankroll),
+                                "capped_by": "min_edge" if ev < 0.02 else "cap" if full * 0.25 > 0.02 else None}
     return out
 
 
 @router.get("/checklist")
 def checklist(
     edge: float = Query(..., ge=-100, le=100, description="expected value in percent"),
-    agree: bool = Query(..., description="model and market point the same way"),
-    news: str = Query("unknown", pattern="^(confirmed|none|unknown|against)$"),
-    market: str = Query("mainstream", pattern="^(sharp|mainstream|thin)$"),
-    stake_pct: float | None = Query(None, ge=0, le=100),
+    agree: str = Query(..., pattern="^(yes|partly|no)$", description="model and sharp market agree"),
+    news: str = Query("unknown", pattern="^(confirmed|expected|unknown|against)$"),
+    market: str = Query("medium", pattern="^(sharp|medium|thin)$"),
+    sample: str = Query("ok", pattern="^(good|ok|poor)$"),
+    clv_timing: str = Query("neutral", pattern="^(early|neutral|late)$"),
+    bankroll_ok: str = Query("yes", pattern="^(yes|no)$"),
 ):
-    """Pre-bet checklist score (0-100) with the reasons behind it."""
+    """Pre-bet checklist (football/tools/match_checklist): 100-point score, verdict and its parts."""
     from football.tools import match_checklist as MC
 
-    return MC.score(edge, agree, news, market, stake_pct)
+    total, parts = MC.score(edge, agree, news, market, sample, clv_timing, bankroll_ok)
+    warning = parts.pop("warning", None)
+    return {"score": total, "verdict": MC.verdict(total), "parts": parts,
+            "warnings": [warning] if warning else []}

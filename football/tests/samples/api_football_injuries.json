@@ -1,0 +1,3 @@
+{"get":"injuries","errors":[],"results":1,"response":[
+ {"player":{"id":9,"name":"B. Saka","type":"Missing Fixture","reason":"Hamstring Injury"},
+  "team":{"id":42,"name":"Arsenal"},"fixture":{"id":1208001}}]}

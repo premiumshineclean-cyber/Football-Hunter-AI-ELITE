@@ -1,0 +1,8 @@
+{"get":"fixtures","parameters":{"league":"39","season":"2026"},"errors":[],"results":2,
+ "response":[
+  {"fixture":{"id":1208001,"date":"2026-12-13T15:00:00+00:00","status":{"short":"NS"}},
+   "league":{"id":39,"season":2026},"teams":{"home":{"id":42,"name":"Arsenal"},"away":{"id":49,"name":"Chelsea"}},
+   "goals":{"home":null,"away":null}},
+  {"fixture":{"id":1207990,"date":"2026-12-06T17:30:00+00:00","status":{"short":"FT"}},
+   "league":{"id":39,"season":2026},"teams":{"home":{"id":33,"name":"Manchester United"},"away":{"id":34,"name":"Newcastle"}},
+   "goals":{"home":1,"away":1}}]}

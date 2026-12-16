@@ -1,0 +1,341 @@
+key,names,leagues
+ac milan,Milan,I1
+academica,Academica,P1
+academico viseu,Academico Viseu,P1
+ajaccio,Ajaccio,F1|F2
+ajaccio gfco,Ajaccio GFCO,F1|F2
+ajax,Ajax,N1
+alaves,Alaves,SP1|SP2
+albacete,Albacete,SP2
+alcorcon,Alcorcon,SP2
+alessandria,Alessandria,I2
+almere city,Almere City,N1
+almeria,Almeria,SP1|SP2
+alverca,Alverca,P1
+amiens,Amiens,F1|F2
+amorebieta,Amorebieta,SP2
+andorra,Andorra,SP2
+angers,Angers,F1|F2
+annecy,Annecy,F2
+arezzo,Arezzo,I2
+arouca,Arouca,P1
+arsenal,Arsenal,E0
+ascoli,Ascoli,I2
+aston villa,Aston Villa,E0|E1
+atalanta,Atalanta,I1
+ath bilbao b,Ath Bilbao B,SP2
+athletic bilbao,Ath Bilbao,SP1
+atletico madrid,Ath Madrid,SP1
+augsburg,Augsburg,D1
+auxerre,Auxerre,F1|F2
+avellino,Avellino,I2
+aves,Aves,P1
+avs,AVS,P1
+az alkmaar,AZ Alkmaar,N1
+barcelona,Barcelona,SP1
+barcelona b,Barcelona B,SP2
+bari,Bari,I2
+barnsley,Barnsley,E1
+bastia,Bastia,F1|F2
+bayern munich,Bayern Munich,D1
+belenenses,Belenenses,P1
+benevento,Benevento,I1|I2
+benfica,Benfica,P1
+beziers,Beziers,F2
+bielefeld,Bielefeld,D1
+birmingham,Birmingham,E1
+blackburn,Blackburn,E1
+blackpool,Blackpool,E1
+boavista,Boavista,P1
+bochum,Bochum,D1
+bologna,Bologna,I1
+bolton,Bolton,E1
+bordeaux,Bordeaux,F1|F2
+boulogne,Boulogne,F2
+bourg peronnas,Bourg Peronnas,F2
+bournemouth,Bournemouth,E0|E1
+braga,Sp Braga,P1
+brentford,Brentford,E0|E1
+brescia,Brescia,I1|I2
+brest,Brest,F1|F2
+brighton,Brighton,E0|E1
+bristol city,Bristol City,E1
+burgos,Burgos,SP2
+burnley,Burnley,E0|E1
+burton,Burton,E1
+cadiz,Cadiz,SP1|SP2
+caen,Caen,F1|F2
+cagliari,Cagliari,I1|I2
+cambuur,Cambuur,N1
+cardiff,Cardiff,E0|E1
+carpi,Carpi,I1|I2
+carrarese,Carrarese,I2
+cartagena,Cartagena,SP2
+casa pia,Casa Pia,P1
+castellon,Castellon,SP2
+catanzaro,Catanzaro,I2
+celta b,Celta B,SP2
+celta vigo,Celta,SP1
+cesena,Cesena,I2
+ceuta,Ceuta,SP2
+chambly,Chambly,F2
+charlton,Charlton,E1
+chateauroux,Chateauroux,F2
+chaves,Chaves,P1
+chelsea,Chelsea,E0
+chievo,Chievo,I1|I2
+cittadella,Cittadella,I2
+clermont,Clermont,F1|F2
+como,Como,I1|I2
+concarneau,Concarneau,F2
+cordoba,Cordoba,SP2
+coruna,La Coruna,SP1|SP2
+cosenza,Cosenza,I2
+coventry,Coventry,E0|E1
+cremonese,Cremonese,I1|I2
+creteil,Creteil,F2
+crotone,Crotone,I1|I2
+crystal palace,Crystal Palace,E0
+cultural leonesa,Cultural Leonesa,SP2
+darmstadt,Darmstadt,D1
+den haag,Den Haag,N1
+derby,Derby,E1
+dijon,Dijon,F1|F2
+dortmund,Dortmund,D1
+dunkerque,Dunkerque,F2
+eibar,Eibar,SP1|SP2
+eintracht frankfurt,Ein Frankfurt,D1
+elche,Elche,SP1|SP2
+eldense,Eldense,SP2
+elversberg,Elversberg,D1
+emmen,FC Emmen,N1
+empoli,Empoli,I1|I2
+espanyol,Espanol,SP1|SP2
+estoril,Estoril,P1
+estrela,Estrela,P1
+everton,Everton,E0
+evian thonon gaillard,Evian Thonon Gaillard,F2
+excelsior,Excelsior,N1
+extremadura,Extremadura UD,SP2
+famalicao,Famalicao,P1
+farense,Farense,P1
+feirense,Feirense,P1
+feralpisalo,FeralpiSalo,I2
+ferrol,Ferrol,SP2
+feyenoord,Feyenoord,N1
+fiorentina,Fiorentina,I1
+foggia,Foggia,I2
+fortuna dusseldorf,Fortuna Dusseldorf,D1
+fortuna sittard,For Sittard,N1
+freiburg,Freiburg,D1
+frosinone,Frosinone,I1|I2
+fuenlabrada,Fuenlabrada,SP2
+fulham,Fulham,E0|E1
+genoa,Genoa,I1|I2
+getafe,Getafe,SP1|SP2
+gil vicente,Gil Vicente,P1
+gimnastic,Gimnastic,SP2
+girona,Girona,SP1|SP2
+gladbach,M'gladbach,D1
+go ahead eagles,Go Ahead Eagles,N1
+graafschap,Graafschap,N1
+granada,Granada,SP1|SP2
+grenoble,Grenoble,F2
+greuther furth,Greuther Furth,D1
+groningen,Groningen,N1
+guimaraes,Guimaraes,P1
+guingamp,Guingamp,F1|F2
+hamburg,Hamburg,D1
+hannover,Hannover,D1
+heerenveen,Heerenveen,N1
+heidenheim,Heidenheim,D1
+heracles,Heracles,N1
+hertha,Hertha,D1
+hoffenheim,Hoffenheim,D1
+holstein kiel,Holstein Kiel,D1
+huddersfield,Huddersfield,E0|E1
+huesca,Huesca,SP1|SP2
+hull,Hull,E0|E1
+ibiza,Ibiza,SP2
+ingolstadt,Ingolstadt,D1
+inter,Inter,I1
+ipswich,Ipswich,E0|E1
+juve stabia,Juve Stabia,I2
+juventus,Juventus,I1
+koln,FC Koln,D1
+las palmas,Las Palmas,SP1|SP2
+latina,Latina,I2
+laval,Laval,F2
+lazio,Lazio,I1
+le havre,Le Havre,F1|F2
+lecce,Lecce,I1|I2
+lecco,Lecco,I2
+leeds,Leeds,E0|E1
+leganes,Leganes,SP1|SP2
+leicester,Leicester,E0|E1
+lens,Lens,F1|F2
+leonesa,Leonesa,SP2
+levante,Levante,SP1|SP2
+leverkusen,Leverkusen,D1
+lille,Lille,F1
+lincoln,Lincoln,E1
+liverpool,Liverpool,E0
+livorno,Livorno,I2
+llagostera,Llagostera,SP2
+logrones,Logrones,SP2
+lorca,Lorca,SP2
+lorient,Lorient,F1|F2
+lugo,Lugo,SP2
+luton,Luton,E0|E1
+lyon,Lyon,F1
+mainz,Mainz,D1
+malaga,Malaga,SP1|SP2
+mallorca,Mallorca,SP1|SP2
+man city,Man City,E0
+man united,Man United,E0
+mans,Le Mans,F1|F2
+mantova,Mantova,I2
+maritimo,Maritimo,P1
+marseille,Marseille,F1
+martigues,Martigues,F2
+metz,Metz,F1|F2
+middlesbrough,Middlesbrough,E0|E1
+millwall,Millwall,E1
+milton keynes dons,Milton Keynes Dons,E1
+mirandes,Mirandes,SP2
+modena,Modena,I2
+monaco,Monaco,F1
+montpellier,Montpellier,F1|F2
+monza,Monza,I1|I2
+moreirense,Moreirense,P1
+nac breda,NAC Breda,N1
+nacional,Nacional,P1
+nancy,Nancy,F1|F2
+nantes,Nantes,F1|F2
+napoli,Napoli,I1
+nec nijmegen,Nijmegen,N1
+newcastle,Newcastle,E0|E1
+nice,Nice,F1
+nimes,Nimes,F1|F2
+niort,Niort,F2
+norwich,Norwich,E0|E1
+nottingham forest,Nott'm Forest,E0|E1
+novara,Novara,I2
+numancia,Numancia,SP2
+nurnberg,Nurnberg,D1
+orleans,Orleans,F2
+osasuna,Osasuna,SP1|SP2
+oxford,Oxford,E1
+pacos ferreira,Pacos Ferreira,P1
+paderborn,Paderborn,D1
+padova,Padova,I2
+palermo,Palermo,I1|I2
+paris fc,Paris FC,F1|F2
+parma,Parma,I1|I2
+pau,Pau FC,F2
+pec zwolle,Zwolle,N1
+perugia,Perugia,I2
+pescara,Pescara,I1|I2
+peterboro,Peterboro,E1
+pisa,Pisa,I1|I2
+plymouth,Plymouth,E1
+ponferradina,Ponferradina,SP2
+pordenone,Pordenone,I2
+portimonense,Portimonense,P1
+porto,Porto,P1
+portsmouth,Portsmouth,E1
+preston,Preston,E1
+pro vercelli,Pro Vercelli,I2
+psg,Paris SG,F1
+psv,PSV Eindhoven,N1
+qpr,QPR,E1
+quevilly rouen,Quevilly Rouen,F2
+rayo majadahonda,Rayo Majadahonda,SP2
+rayo vallecano,Vallecano,SP1|SP2
+rb leipzig,RB Leipzig,D1
+reading,Reading,E1
+real betis,Betis,SP1
+real madrid,Real Madrid,SP1
+real oviedo,Oviedo,SP1|SP2
+real sociedad,Sociedad,SP1
+red star,Red Star,F2
+reggiana,Reggiana,I2
+reggina,Reggina,I2
+reims,Reims,F1|F2
+rennes,Rennes,F1
+reus deportiu,Reus Deportiu,SP2
+rio ave,Rio Ave,P1
+roda,Roda,N1
+rodez,Rodez,F2
+roma,Roma,I1
+rotherham,Rotherham,E1
+sabadell,Sabadell,SP2
+saint etienne,St Etienne,F1|F2
+salernitana,Salernitana,I1|I2
+sampdoria,Sampdoria,I1|I2
+santa clara,Santa Clara,P1
+santander,Santander,SP1|SP2
+sassuolo,Sassuolo,I1|I2
+schalke,Schalke 04,D1
+setubal,Setubal,P1
+sevilla,Sevilla,SP1
+sevilla b,Sevilla B,SP2
+sheffield united,Sheffield United,E0|E1
+sheffield wednesday,Sheffield Weds,E1
+sochaux,Sochaux,F2
+sociedad b,Sociedad B,SP2
+southampton,Southampton,E0|E1
+sp gijon,Sp Gijon,SP1|SP2
+spal,Spal,I1|I2
+sparta rotterdam,Sparta Rotterdam,N1
+spezia,Spezia,I1|I2
+sporting cp,Sp Lisbon,P1
+st pauli,St Pauli,D1
+stoke,Stoke,E0|E1
+strasbourg,Strasbourg,F1|F2
+stuttgart,Stuttgart,D1
+sudtirol,Sudtirol,I2
+sunderland,Sunderland,E0|E1
+swansea,Swansea,E0|E1
+telstar,Telstar,N1
+tenerife,Tenerife,SP2
+ternana,Ternana,I2
+tondela,Tondela,P1
+torino,Torino,I1
+tottenham,Tottenham,E0
+toulouse,Toulouse,F1|F2
+tours,Tours,F2
+trapani,Trapani,I2
+troyes,Troyes,F1|F2
+twente,Twente,N1
+ucam murcia,UCAM Murcia,SP2
+udinese,Udinese,I1
+uniao madeira,Uniao Madeira,P1
+union berlin,Union Berlin,D1
+utrecht,Utrecht,N1
+valencia,Valencia,SP1
+valenciennes,Valenciennes,F2
+valladolid,Valladolid,SP1|SP2
+venezia,Venezia,I1|I2
+verona,Verona,I1|I2
+vicenza,Vicenza,I2
+villarreal,Villarreal,SP1
+villarreal b,Villarreal B,SP2
+virtus entella,Virtus Entella,I2
+virtus lanciano,Virtus Lanciano,I2
+vitesse,Vitesse,N1
+vizela,Vizela,P1
+volendam,Volendam,N1
+vvv venlo,VVV Venlo,N1
+waalwijk,Waalwijk,N1
+watford,Watford,E0|E1
+werder bremen,Werder Bremen,D1
+west brom,West Brom,E0|E1
+west ham,West Ham,E0|E1
+wigan,Wigan,E1
+willem ii,Willem II,N1
+wolfsburg,Wolfsburg,D1
+wolves,Wolves,E0|E1
+wrexham,Wrexham,E1
+wycombe,Wycombe,E1
+zaragoza,Zaragoza,SP2

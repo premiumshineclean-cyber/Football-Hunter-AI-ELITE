@@ -1,195 +1,167 @@
-"""Value scanner: Pinnacle's de-margined price (and an optional model) against the best price on offer.
+"""Value scanner: compares a fitted model (and the sharp market) with the best available price.
 
-For each fixture row of a football-data.co.uk ``fixtures.csv`` it prices 1X2 and over/under 2.5:
+Input: a fixtures CSV in football-data.co.uk format (https://www.football-data.co.uk/matches.php,
+"fixtures.csv"), which carries Pinnacle prices (PSH/PSD/PSA, P>2.5/P<2.5) and market best prices
+(MaxH/MaxD/MaxA, Max>2.5/Max<2.5). Any CSV with those columns works.
 
-    p_fair   Pinnacle closing-quality price de-margined with ``devig`` (falls back to the market average)
-    p_model  Dixon-Coles probability when a model is given and knows both teams, else None
-    p_final  model_weight * p_model + (1 - model_weight) * p_fair   (= p_fair without a model)
-    ev       p_final * best_odds - 1 ;  edge_pct = 100 * ev
-    stake    quarter-Kelly with the app's caps (football_hunter.core.value.suggested_stake) when
-             ev >= min_edge, else 0
+    python -m tools.value_scanner data/fixtures.csv --model models/E0.json --div E0
 
-CLI:
-    python -m tools.value_scanner data/fixtures.csv --model models/E0.json --div E0 --bankroll 1000
+Method (top-down + bottom-up, as the video knowledge base recommends):
+  1. fair market probability = Pinnacle price with the margin removed (Shin)
+  2. model probability       = Dixon-Coles
+  3. final probability       = w * model + (1 - w) * market   (default w = 0.3: trust the market)
+  4. EV at the best price; bet only if EV >= min_edge; stake = fractional Kelly with a cap
+  5. if model and market disagree by more than 10 points, flag "check news" instead of betting
+
+Fallback: when a fixture has no Pinnacle prices for a market, the market average (AvgH/AvgD/AvgA,
+Avg>2.5/Avg<2.5) is devigged the same way instead. The average is less sharp, so those rows need
+an edge of at least 3% (AVG_MIN_EDGE) and get half the stake. Every row says which in price_source.
 """
 
 from __future__ import annotations
 
 import argparse
-import math
+import sys
+from pathlib import Path
 
 import pandas as pd
 
-from . import odds as O
+try:
+    from . import odds as O
+    from .dixon_coles import DixonColes
+except ImportError:  # run as a script
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from tools import odds as O
+    from tools.dixon_coles import DixonColes
 
-MARKETS: dict[str, dict[str, dict[str, tuple[str, ...]]]] = {
-    "1X2": {
-        "home": {
-            "sharp": ("PSH",),
-            "avg": ("AvgH", "BbAvH"),
-            "best": ("MaxH", "BbMxH"),
-        },
-        "draw": {
-            "sharp": ("PSD",),
-            "avg": ("AvgD", "BbAvD"),
-            "best": ("MaxD", "BbMxD"),
-        },
-        "away": {
-            "sharp": ("PSA",),
-            "avg": ("AvgA", "BbAvA"),
-            "best": ("MaxA", "BbMxA"),
-        },
-    },
-    "OU2.5": {
-        "over": {
-            "sharp": ("P>2.5",),
-            "avg": ("Avg>2.5", "BbAv>2.5"),
-            "best": ("Max>2.5", "BbMx>2.5"),
-        },
-        "under": {
-            "sharp": ("P<2.5",),
-            "avg": ("Avg<2.5", "BbAv<2.5"),
-            "best": ("Max<2.5", "BbMx<2.5"),
-        },
-    },
+MARKETS = {
+    "1X2": (["PSH", "PSD", "PSA"], ["MaxH", "MaxD", "MaxA"], ["home", "draw", "away"]),
+    "OU2.5": (["P>2.5", "P<2.5"], ["Max>2.5", "Max<2.5"], ["over_2.5", "under_2.5"]),
 }
-MODEL_KEYS = {"1X2": "1x2", "OU2.5": "ou2.5"}
-COLUMNS = [
-    "div",
-    "date",
-    "time",
-    "match",
-    "market",
-    "selection",
-    "sharp_odds",
-    "best_odds",
-    "price_source",
-    "p_fair",
-    "p_model",
-    "p_final",
-    "ev",
-    "edge_pct",
-    "kelly",
-    "stake",
-]
+# fallback fair-price columns when Pinnacle is missing
+AVG_COLS = {
+    "1X2": ["AvgH", "AvgD", "AvgA"],
+    "OU2.5": ["Avg>2.5", "Avg<2.5"],
+}
+AVG_MIN_EDGE = 0.03  # the average is less sharp than Pinnacle: demand more edge ...
+AVG_STAKE_MULT = 0.5  # ... and bet half as much
 
 
-def _price(row: pd.Series, cols: tuple[str, ...]) -> float | None:
-    for c in cols:
-        v = row.get(c)
-        try:
-            f = float(v)
-        except (TypeError, ValueError):
-            continue
-        if math.isfinite(f) and f > 1.0:
-            return f
-    return None
+def _has(fx, cols: list[str]) -> bool:
+    return all(c in fx and pd.notna(fx[c]) for c in cols)
 
 
-def _fair(
-    row: pd.Series, market: str, method: str
-) -> tuple[list[float] | None, str | None, list[float | None]]:
-    sels = MARKETS[market]
-    for source, kind in (("pinnacle", "sharp"), ("average", "avg")):
-        prices = [_price(row, sels[s][kind]) for s in sels]
-        if all(p is not None for p in prices):
-            return (
-                O.devig([float(p) for p in prices if p is not None], method),
-                source,
-                prices,
-            )  # type: ignore[arg-type]
-    return None, None, [None] * len(sels)
+def model_probs(model: DixonColes, home: str, away: str) -> dict:
+    r = model.predict(home, away)
+    over = r["totals"]["over_2.5"]
+    return {**r["1x2"], "over_2.5": over, "under_2.5": 1 - over}
 
 
 def scan(
     fixtures: pd.DataFrame,
-    model=None,
-    bankroll: float = 1000.0,
+    model: DixonColes | None = None,
+    weight: float = 0.3,
     min_edge: float = 0.02,
-    model_weight: float = 0.5,
-    method: str = "power",
+    bankroll: float = 1000.0,
+    profile: str = "standard",
+    disagree: float = 0.10,
+    method: str = "shin",
 ) -> pd.DataFrame:
-    """One row per fixture x market x selection with a fair price; see the module docstring."""
+    frac, cap = O.RISK_PROFILES[profile]
     rows = []
-    for _, r in fixtures.iterrows():
-        home, away = (
-            str(r.get("HomeTeam", "") or "").strip(),
-            str(r.get("AwayTeam", "") or "").strip(),
-        )
-        if not home or not away:
-            continue
-        model_probs = None
-        if model is not None and model.knows(home) and model.knows(away):
-            model_probs = model.probabilities(home, away)
-        for market, sels in MARKETS.items():
-            fair, source, sharp = _fair(r, market, method)
-            if fair is None:
+    for _, fx in fixtures.iterrows():
+        mp = None
+        if model is not None:
+            try:
+                mp = model_probs(model, fx["HomeTeam"], fx["AwayTeam"])
+            except KeyError:
+                mp = None  # promoted team etc.: market only
+        for mkt, (sharp_cols, best_cols, names) in MARKETS.items():
+            if not _has(fx, best_cols):
                 continue
-            for (sel, cols), p_fair, sharp_odds in zip(sels.items(), fair, sharp):
-                best = _price(r, cols["best"]) or _price(r, cols["avg"]) or sharp_odds
-                p_model = model_probs[MODEL_KEYS[market]][sel] if model_probs else None
-                p_final = (
-                    p_fair
-                    if p_model is None
-                    else model_weight * p_model + (1 - model_weight) * p_fair
-                )
-                ev = O.expected_value(p_final, best)
-                stake = (
-                    O.suggested_stake(p_final, best, bankroll)
-                    if ev >= min_edge
-                    else None
-                )
+            if _has(fx, sharp_cols):
+                source, fair_cols, edge_min, mult = "pinnacle", sharp_cols, min_edge, 1.0
+            elif _has(fx, AVG_COLS[mkt]):
+                source, fair_cols = "avg", AVG_COLS[mkt]
+                edge_min, mult = max(min_edge, AVG_MIN_EDGE), AVG_STAKE_MULT
+            else:
+                continue
+            fair = O.devig([float(fx[c]) for c in fair_cols], method)
+            for k, name in enumerate(names):
+                p_mkt = fair[k]
+                p_mod = mp[name] if mp else None
+                p = p_mkt if p_mod is None else weight * p_mod + (1 - weight) * p_mkt
+                best = float(fx[best_cols[k]])
+                e = O.ev(best, p)
+                flag = ""
+                if p_mod is not None and abs(p_mod - p_mkt) > disagree:
+                    flag = "CHECK NEWS: model and market disagree"
+                bet = e >= edge_min and not flag
                 rows.append(
                     {
-                        "div": r.get("Div"),
-                        "date": r.get("Date"),
-                        "time": r.get("Time"),
-                        "match": f"{home} v {away}",
-                        "market": market,
-                        "selection": sel,
-                        "sharp_odds": sharp_odds,
+                        "date": fx.get("Date", ""),
+                        "div": fx.get("Div", ""),
+                        "match": f"{fx['HomeTeam']} v {fx['AwayTeam']}",
+                        "market": mkt,
+                        "selection": name,
+                        "p_market": round(p_mkt, 4),
+                        "p_model": None if p_mod is None else round(p_mod, 4),
+                        "p_final": round(p, 4),
+                        "fair_odds": round(1 / p, 3),
                         "best_odds": best,
+                        "edge_pct": round(100 * e, 2),
+                        "stake": round(
+                            mult * O.stake(best, p, bankroll, frac, cap, edge_min), 2
+                        )
+                        if bet
+                        else 0.0,
+                        "flag": flag,
                         "price_source": source,
-                        "p_fair": round(p_fair, 4),
-                        "p_model": None if p_model is None else round(p_model, 4),
-                        "p_final": round(p_final, 4),
-                        "ev": round(ev, 4),
-                        "edge_pct": round(100 * ev, 2),
-                        "kelly": round(stake.full_kelly, 4) if stake else 0.0,
-                        "stake": stake.amount if stake else 0.0,
                     }
                 )
-    out = pd.DataFrame(rows, columns=COLUMNS)
-    return (
-        out.sort_values("ev", ascending=False, kind="stable").reset_index(drop=True)
-        if len(out)
-        else out
-    )
+    out = pd.DataFrame(rows)
+    if not out.empty:
+        out = out.sort_values("edge_pct", ascending=False)
+    return out
 
 
-def main(argv: list[str] | None = None) -> None:
-    from .dixon_coles import DixonColes
-
+def _cli() -> None:
     ap = argparse.ArgumentParser(
-        description="Find value bets in a football-data.co.uk fixtures.csv"
+        prog="value_scanner",
+        description=__doc__,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     ap.add_argument("fixtures")
-    ap.add_argument("--model", help="models/<div>.json from tools.dixon_coles")
-    ap.add_argument("--div", help="only this division, e.g. E0")
-    ap.add_argument("--bankroll", type=float, default=1000.0)
+    ap.add_argument("--model")
+    ap.add_argument("--div", help="only this division code, e.g. E0")
+    ap.add_argument(
+        "--weight", type=float, default=0.3, help="model weight in the blend (0-1)"
+    )
     ap.add_argument("--min-edge", type=float, default=0.02)
-    ap.add_argument("--all", action="store_true", help="show rows without a stake too")
-    a = ap.parse_args(argv)
+    ap.add_argument("--bankroll", type=float, default=1000)
+    ap.add_argument("--profile", choices=sorted(O.RISK_PROFILES), default="standard")
+    ap.add_argument("--out", help="write all rows to this CSV")
+    a = ap.parse_args()
     fx = pd.read_csv(a.fixtures, encoding_errors="replace")
-    if a.div and "Div" in fx.columns:
+    if a.div:
         fx = fx[fx["Div"] == a.div]
     model = DixonColes.load(a.model) if a.model else None
-    out = scan(fx, model=model, bankroll=a.bankroll, min_edge=a.min_edge)
-    if not a.all:
-        out = out[out.stake > 0]
-    with pd.option_context("display.max_rows", 200, "display.width", 200):
-        print(out.to_string(index=False) if len(out) else "no value found")
+    res = scan(fx, model, a.weight, a.min_edge, a.bankroll, a.profile)
+    if a.out:
+        res.to_csv(a.out, index=False)
+    bets = res[res["stake"] > 0] if not res.empty else res
+    flags = res[res["flag"] != ""] if not res.empty else res
+    print(
+        f"{len(res)} prices checked, {len(bets)} value bets, {len(flags)} need a news check"
+    )
+    if len(bets):
+        print(bets.drop(columns=["flag"]).to_string(index=False))
+    if len(flags):
+        print("\nCheck team news before acting:")
+        print(
+            flags[["match", "selection", "p_market", "p_model"]].to_string(index=False)
+        )
 
 
 if __name__ == "__main__":
-    main()
+    _cli()

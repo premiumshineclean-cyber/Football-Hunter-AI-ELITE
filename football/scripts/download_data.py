@@ -1,55 +1,41 @@
-"""Download free football-data.co.uk files into football/data/.
+"""Download football-data.co.uk CSVs (public, free) into football/data/.
 
-    python scripts/download_data.py --div E0 --seasons 2425 2526 2627
+    python scripts/download_data.py --div E0 --seasons 2324 2425 2526
 
-Writes data/<DIV>_<SEASON>.csv for each season and data/fixtures.csv (upcoming matches with prices).
-Finished seasons go through the disk cache shared with the app, so nothing is downloaded twice.
+Goes through football/sources (disk cache, 1 request/s, retry on 429/5xx): finished seasons are
+fetched once. A season that cannot be fetched is reported and the others are still saved; the exit
+code is 1 if anything failed.
 """
-
-from __future__ import annotations
-
 import argparse
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parent.parent  # football/
+sys.path[:0] = [str(ROOT.parent)]
+
+from football.sources import _http as H  # noqa: E402
+from football.sources import football_data_uk as UK  # noqa: E402
 
 
-def main(argv: list[str] | None = None) -> int:
-    if str(ROOT.parent) not in sys.path:  # project root: football.* and football_hunter.*
-        sys.path.insert(0, str(ROOT.parent))
-    from football._paths import football_dir
-    from football.sources import _http as H
-    from football.sources import football_data_uk as UK
-    from football_hunter.data.football_data_uk import BASE
-
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--div", nargs="+", default=["E0"])
-    ap.add_argument("--seasons", nargs="+", required=True)
-    ap.add_argument("--no-fixtures", action="store_true")
+def main(argv=None, out: Path | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--div", default="E0")
+    ap.add_argument("--seasons", nargs="+", default=["2425", "2526"])
     a = ap.parse_args(argv)
-    out = football_dir() / "data"
+    out = out or ROOT / "data"
     out.mkdir(parents=True, exist_ok=True)
-    failures = 0
-    for div in a.div:
-        for season in a.seasons:
-            try:
-                body = UK.season_bytes(div, season)
-            except (OSError, ValueError) as exc:
-                print(f"! {div} {season}: {exc}")
-                failures += 1
-                continue
-            (out / f"{div}_{season}.csv").write_bytes(body)
-            print(f"ok {div} {season} ({len(body) // 1024} KB)")
-    if not a.no_fixtures:
+    failed = 0
+    jobs = [(out / f"{a.div}_{s}.csv", lambda s=s: UK.season_bytes(a.div, s)) for s in a.seasons]
+    jobs.append((out / "fixtures.csv", UK.fixtures_bytes))
+    for dst, fetch in jobs:
         try:
-            (out / "fixtures.csv").write_bytes(H.fetch_bytes(f"{BASE}/fixtures.csv"))
-            print("ok fixtures.csv")
-        except OSError as exc:
-            print(f"! fixtures.csv: {exc}")
-            failures += 1
-    return 1 if failures else 0
+            dst.write_bytes(fetch())
+            print("saved", dst)
+        except H.SourceError as exc:
+            failed += 1
+            print("failed", dst.name, "-", exc)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(main())

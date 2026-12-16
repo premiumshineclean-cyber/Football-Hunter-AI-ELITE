@@ -1,0 +1,7 @@
+{"matches":[
+ {"id":535001,"utcDate":"2026-12-13T15:00:00Z","status":"SCHEDULED","matchday":16,
+  "homeTeam":{"id":57,"name":"Arsenal FC"},"awayTeam":{"id":61,"name":"Chelsea FC"},
+  "score":{"fullTime":{"home":null,"away":null}}},
+ {"id":534990,"utcDate":"2026-12-06T17:30:00Z","status":"FINISHED","matchday":15,
+  "homeTeam":{"id":66,"name":"Manchester United FC"},"awayTeam":{"id":67,"name":"Newcastle United FC"},
+  "score":{"fullTime":{"home":1,"away":1}}}]}

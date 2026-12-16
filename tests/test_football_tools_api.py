@@ -132,6 +132,11 @@ def test_odds_calculator_uses_core_devig(client):
 
 
 def test_checklist_endpoint(client):
-    body = client.get("/football/v1/checklist?edge=6&agree=true&news=confirmed&market=sharp&stake_pct=1",
-                      headers=AUTH).json()
-    assert body["score"] == 100 and body["verdict"] == "go"
+    from football.tools import match_checklist as MC
+
+    q = "edge=6&agree=yes&news=confirmed&market=sharp&sample=good&clv_timing=early&bankroll_ok=yes"
+    body = client.get("/football/v1/checklist?" + q, headers=AUTH).json()
+    assert body["score"] == 100 and body["verdict"] == MC.verdict(100) == "BET" and body["warnings"] == []
+    weak = client.get("/football/v1/checklist?edge=20&agree=no&news=against", headers=AUTH).json()
+    assert weak["verdict"] == "NO BET" and weak["warnings"]            # a 20 % "edge" is flagged
+    assert client.get("/football/v1/checklist?edge=3&agree=maybe", headers=AUTH).status_code == 422

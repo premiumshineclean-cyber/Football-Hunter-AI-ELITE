@@ -193,10 +193,12 @@ details.card[open]>summary::after{content:' ▴'}
   <div id="t-check" class="hidden">
     <div class="card"><div class="grid g2">
       <label class="f">القيمة المتوقعة EV (%)<input id="ckEdge" type="number" class="ltr" value="4"></label>
-      <label class="f">النموذج والسوق متفقان؟<select id="ckAgree"><option value="true">نعم</option><option value="false">لا</option></select></label>
-      <label class="f">أخبار الفريقين<select id="ckNews"><option value="confirmed">التشكيلة مؤكدة</option><option value="none">لا أخبار مؤثرة</option><option value="unknown" selected>غير معروف</option><option value="against">الأخبار ضد الرهان</option></select></label>
-      <label class="f">نوع السوق<select id="ckMarket"><option value="sharp">سوق حاد وسيولة عالية</option><option value="mainstream" selected>سوق عادي</option><option value="thin">سوق ضعيف السيولة</option></select></label>
-      <label class="f">حجم الرهان من رأس المال (%)<input id="ckStake" type="number" class="ltr" value="1.5"></label>
+      <label class="f">النموذج والسوق الحاد متفقان؟<select id="ckAgree"><option value="yes">نعم</option><option value="partly">جزئياً</option><option value="no">لا</option></select></label>
+      <label class="f">أخبار الفريقين<select id="ckNews"><option value="confirmed">التشكيلة مؤكدة</option><option value="expected">متوقعة</option><option value="unknown" selected>غير معروف</option><option value="against">الأخبار ضد الرهان</option></select></label>
+      <label class="f">نوع السوق<select id="ckMarket"><option value="sharp">سوق حاد (Pinnacle / Exchange)</option><option value="medium" selected>سوق متوسط</option><option value="thin">سوق ضعيف السيولة</option></select></label>
+      <label class="f">حجم عينة النموذج<select id="ckSample"><option value="good">جيدة</option><option value="ok" selected>مقبولة</option><option value="poor">ضعيفة</option></select></label>
+      <label class="f">توقيت الرهان<select id="ckTiming"><option value="early">مبكر قبل تحرك السعر</option><option value="neutral" selected>عادي</option><option value="late">متأخر بعد التحرك</option></select></label>
+      <label class="f">ضمن خطة رأس المال؟<select id="ckBank"><option value="yes">نعم</option><option value="no">لا</option></select></label>
     </div><div class="row" style="margin-top:12px"><button class="btn pri" onclick="runCheck()">قيّم الرهان</button></div></div>
     <div id="checkOut" class="section"></div>
   </div>
@@ -251,7 +253,7 @@ const num=(x,d=2)=>x==null||isNaN(x)?'—':Number(x).toFixed(d);
 const when=iso=>{if(!iso)return '—';const d=new Date(iso);return d.toLocaleString('ar',{timeZone:TZ,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});};
 const SEL={home:'صاحب الأرض',draw:'تعادل',away:'الضيف',over:'أكثر من 2.5',under:'أقل من 2.5'};
 const STATUS={SCHEDULED:'مجدولة',TIMED:'مجدولة',POSTPONED:'مؤجلة',CANCELLED:'ملغاة',SUSPENDED:'معلّقة'};
-const WARN={'edge under 2 %: the model error is larger than the edge':'القيمة أقل من 2%: خطأ النموذج أكبر من الميزة','team news goes against the bet':'أخبار الفريقين ضد الرهان','stake above the 2 % per-pick cap':'حجم الرهان أكبر من حد 2% للرهان الواحد'};
+const WARN={'edge under 2 %: the model error is larger than the edge':'القيمة أقل من 2%: خطأ النموذج أكبر من الميزة','team news goes against the bet':'أخبار الفريقين ضد الرهان','stake above the 2 % per-pick cap':'حجم الرهان أكبر من حد 2% للرهان الواحد','edge above 15%: check team news and data before betting':'قيمة فوق 15%: غالباً خطأ في النموذج أو البيانات، راجع الأخبار قبل الرهان'};
 const clock=iso=>iso?new Date(iso).toLocaleTimeString('ar',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}):'—';
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200);}
 const loading=t=>'<div class="loading">'+esc(t||'جارٍ التحميل…')+'</div>';
@@ -367,10 +369,10 @@ async function runCalc(){const out=$('calcOut');out.innerHTML=loading();
       (d.first_outcome?'<div class="nums"><div>القيمة المتوقعة<b style="color:'+(d.first_outcome.ev>0?'var(--good)':'var(--bad)')+'">'+spct(d.first_outcome.ev)+'</b></div><div>كيلي الكامل<b>'+pct(d.first_outcome.full_kelly,1)+'</b></div><div>الرهان المقترح<b>'+num(d.first_outcome.stake)+'</b></div></div><p class="faint">ربع كيلي، بحد أقصى 2% من رأس المال للرهان الواحد.</p>':'')+'</div>';}
   catch(e){out.innerHTML=errBox(e);}}
 async function runCheck(){const out=$('checkOut');out.innerHTML=loading();
-  const st=$('ckStake').value;const q='edge='+encodeURIComponent(+$('ckEdge').value||0)+'&agree='+$('ckAgree').value+'&news='+$('ckNews').value+'&market='+$('ckMarket').value+(st!==''?'&stake_pct='+encodeURIComponent(+st):'');
-  try{const d=await api('/football/v1/checklist?'+q);const col=d.score>=75?'var(--good)':d.score>=55?'var(--warn)':'var(--bad)';
-    const verdict={go:'جاهز',"small stake only":'بمبلغ صغير فقط',skip:'تجاوز هذا الرهان'}[d.verdict]||d.verdict;
-    const label={edge:'القيمة',agreement:'اتفاق النموذج والسوق',news:'الأخبار',market:'السوق',stake:'حجم الرهان'};
+  const q='edge='+encodeURIComponent(+$('ckEdge').value||0)+'&agree='+$('ckAgree').value+'&news='+$('ckNews').value+'&market='+$('ckMarket').value+'&sample='+$('ckSample').value+'&clv_timing='+$('ckTiming').value+'&bankroll_ok='+$('ckBank').value;
+  try{const d=await api('/football/v1/checklist?'+q);const col=d.score>=70?'var(--good)':d.score>=55?'var(--warn)':'var(--bad)';
+    const verdict={'BET':'راهن بالمبلغ العادي','SMALL / WAIT':'مبلغ صغير أو انتظر الأخبار','NO BET':'لا تراهن'}[d.verdict]||d.verdict;
+    const label={edge:'القيمة',agree:'اتفاق النموذج والسوق',news:'الأخبار',market:'السوق',sample:'عينة النموذج',clv_timing:'التوقيت',bankroll:'خطة رأس المال'};
     out.innerHTML='<div class="card"><div class="gauge" style="--v:'+d.score+';--c:'+col+'"><b>'+d.score+'</b></div><h3 style="text-align:center;margin-top:10px;color:'+col+'">'+esc(verdict)+'</h3>'+
       '<div class="nums">'+Object.entries(d.parts).map(([k,v])=>'<div>'+esc(label[k]||k)+'<b>'+v+'</b></div>').join('')+'</div>'+
       (d.warnings.length?'<ul class="reasons">'+d.warnings.map(w=>'<li>⚠️ '+esc(WARN[w]||w)+'</li>').join('')+'</ul>':'')+'</div>';}
