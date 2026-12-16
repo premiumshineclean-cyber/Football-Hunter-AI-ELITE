@@ -116,18 +116,27 @@ esac
 ok "schema up to date ($(.venv/bin/alembic current 2>/dev/null | tail -1))"
 
 # ----------------------------------------------------------------------------- 5. verification
+TESTS_FAILED=0
 if [ "$TESTS" = 1 ]; then
     step "Test suite"
-    .venv/bin/python -m pytest -q -p no:cacheprovider | tail -1
-    ok "all tests passed"
+    if .venv/bin/python -m pytest -q -p no:cacheprovider > logs/install-tests.log 2>&1; then
+        ok "all tests passed ($(tail -1 logs/install-tests.log))"
+    else
+        TESTS_FAILED=1
+        grep -E "^(FAILED|ERROR) " logs/install-tests.log | head -20 || true
+        tail -1 logs/install-tests.log
+        warn "some tests failed. Everything above is installed; the full report is logs/install-tests.log"
+    fi
 fi
 
 chmod +x run_all.sh start.sh stop.sh install.sh 2>/dev/null || true
 trap - ERR
 printf '\n%sFootball Hunter AI ELITE is ready.%s\n' "$G$B" "$N"
+[ "$TESTS_FAILED" = 1 ] && warn "tests failed: send logs/install-tests.log so the failure can be fixed"
 cat <<'TXT'
   Full system (Discord bot + web app):  ./run_all.sh      logs: tail -f logs/all.log
   Web app only (no bot), local:         ./start.sh        then open http://localhost:8082/app
   Stop:                                 ./stop.sh
   Research tools:                       cd football && ../.venv/bin/python -m tools.odds 2.10 3.40 3.60
 TXT
+exit "$TESTS_FAILED"
