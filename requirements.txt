@@ -1,0 +1,15 @@
+discord.py>=2.4,<3.0
+SQLAlchemy>=2.0,<2.1
+alembic>=1.13
+psycopg2-binary>=2.9
+pydantic-settings>=2.2
+python-dotenv[cli]>=1.0
+httpx>=0.27
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+opencv-python-headless>=4.9
+pytesseract>=0.3.10
+pillow>=10.0
+fastapi>=0.110
+uvicorn>=0.29

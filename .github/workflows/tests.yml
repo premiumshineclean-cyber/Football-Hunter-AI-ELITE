@@ -1,0 +1,36 @@
+name: Python checks
+
+on:
+  pull_request:
+    branches: [main, discord-only]
+  push:
+    branches: [main, discord-only, elite-arabic-dev, 'fix/**', 'claude/**']
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+      - name: Compile Python sources
+        run: python -m compileall -q football_hunter
+      - name: Run Ruff on the whole code base
+        run: ruff check --select E4,E7,E9,F football_hunter football tests scripts
+      - name: Run mypy on data, intelligence and web layers
+        run: >-
+          mypy --ignore-missing-imports --follow-imports=skip football_hunter/config.py football_hunter/data/
+          football_hunter/analytics/market.py football_hunter/analytics/fusion.py football_hunter/analytics/elo.py
+          football_hunter/analytics/models.py football_hunter/analytics/calibration.py
+          football_hunter/analytics/match_stats.py
+          football_hunter/web/ football_hunter/catalog.py football_hunter/sync.py football_hunter/track_record.py football_hunter/full_analysis.py
+          football_hunter/steam.py football_hunter/performance.py football_hunter/cards.py
+          football_hunter/patterns.py football_hunter/learning.py
+      - name: Run tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+        run: python -m pytest -q

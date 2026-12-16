@@ -1,0 +1,133 @@
+openapi: 3.1.0
+info:
+  title: Football Hunter AI ELITE Bridge
+  version: 1.0.0
+  description: Read-only authenticated access to match data and statistical opportunities.
+servers:
+  - url: https://mo-production-21fd1036.up.railway.app
+    description: Railway production bridge.
+security:
+  - BearerAuth: []
+paths:
+  /bridge/v1/status:
+    get:
+      operationId: getSystemStatus
+      summary: Get bot status and fixture/source counts
+      responses:
+        "200":
+          description: System status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  service: { type: string }
+                  status: { type: string }
+                  checked_at_utc: { type: string }
+                  timezone: { type: string }
+                  fixtures_total: { type: integer }
+                  fixtures_today: { type: integer }
+                  fixtures_tomorrow: { type: integer }
+                  sources: { type: array, items: { type: object } }
+        "401": { description: Invalid token }
+  /bridge/v1/fixtures:
+    get:
+      operationId: listFixtures
+      summary: List today's, tomorrow's, or live fixtures
+      parameters:
+        - in: query
+          name: day
+          schema: { type: string, enum: [today, tomorrow, live], default: today }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+      responses:
+        "200":
+          description: Fixtures
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  day: { type: string }
+                  count: { type: integer }
+                  fixtures: { type: array, items: { type: object } }
+        "401": { description: Invalid token }
+  /bridge/v1/opportunities:
+    get:
+      operationId: findOpportunities
+      summary: Rank statistical opportunities from available match data
+      parameters:
+        - in: query
+          name: days
+          schema: { type: integer, minimum: 1, maximum: 7, default: 2 }
+        - in: query
+          name: market
+          schema: { type: string, description: Optional market key such as draw or over25 }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 20, default: 10 }
+      responses:
+        "200":
+          description: Ranked opportunities with evidence and uncertainty
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  days_ahead: { type: integer }
+                  count: { type: integer }
+                  opportunities: { type: array, items: { type: object } }
+        "401": { description: Invalid token }
+  /bridge/v1/strongest:
+    get:
+      operationId: strongestSelections
+      summary: Strongest fused selections (model, form, bookmaker market and Elo) after strict filters
+      parameters:
+        - in: query
+          name: mode
+          schema: { type: string, enum: [balanced, value, probability], default: balanced }
+        - in: query
+          name: days
+          schema: { type: integer, minimum: 1, maximum: 3, default: 2 }
+        - in: query
+          name: limit
+          schema: { type: integer, minimum: 1, maximum: 10, default: 10 }
+        - in: query
+          name: league
+          schema: { type: string, description: Optional part of the competition name }
+      responses:
+        "200":
+          description: Selections with fused/conservative probability, price, strength score and evidence
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  mode: { type: string }
+                  count: { type: integer }
+                  scanned_fixtures: { type: integer }
+                  selections: { type: array, items: { type: object } }
+        "400": { description: Invalid mode }
+        "401": { description: Invalid token }
+  /bridge/v1/record:
+    get:
+      operationId: trackRecord
+      summary: Audited track record of published selections (results, ROI, closing-line value)
+      parameters:
+        - in: query
+          name: days
+          schema: { type: integer, minimum: 0, maximum: 3650, default: 30, description: 0 means the whole record }
+      responses:
+        "200":
+          description: Totals, hit rate with confidence interval, ROI, CLV and breakdowns by tier, market and mode
+          content:
+            application/json:
+              schema: { type: object }
+        "401": { description: Invalid token }
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: Opaque API token

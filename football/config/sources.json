@@ -1,0 +1,102 @@
+{
+  "_comment": "Public RSS feeds only. Add or remove feeds freely; the watchlist is matched case-insensitively on whole words.",
+  "feeds": [
+    {
+      "name": "BBC Sport Football",
+      "url": "https://feeds.bbci.co.uk/sport/football/rss.xml"
+    },
+    {
+      "name": "BBC Premier League",
+      "url": "https://feeds.bbci.co.uk/sport/football/premier-league/rss.xml"
+    },
+    {
+      "name": "The Guardian Football",
+      "url": "https://www.theguardian.com/football/rss"
+    },
+    {
+      "name": "Sky Sports Football",
+      "url": "https://www.skysports.com/rss/12040"
+    },
+    {
+      "name": "ESPN Soccer",
+      "url": "https://www.espn.com/espn/rss/soccer/news"
+    },
+    {
+      "name": "BBC European Football",
+      "url": "https://feeds.bbci.co.uk/sport/football/european/rss.xml"
+    },
+    {
+      "name": "BBC Champions League",
+      "url": "https://feeds.bbci.co.uk/sport/football/champions-league/rss.xml"
+    },
+    {
+      "name": "BBC Scottish Football",
+      "url": "https://feeds.bbci.co.uk/sport/football/scottish/rss.xml"
+    },
+    {
+      "name": "The Guardian Premier League",
+      "url": "https://www.theguardian.com/football/premierleague/rss"
+    },
+    {
+      "name": "The Guardian Champions League",
+      "url": "https://www.theguardian.com/football/championsleague/rss"
+    },
+    {
+      "name": "The Guardian La Liga",
+      "url": "https://www.theguardian.com/football/laligafootball/rss"
+    },
+    {
+      "name": "The Guardian Serie A",
+      "url": "https://www.theguardian.com/football/serieafootball/rss"
+    },
+    {
+      "name": "The Guardian Bundesliga",
+      "url": "https://www.theguardian.com/football/bundesligafootball/rss"
+    },
+    {
+      "name": "The Guardian Ligue 1",
+      "url": "https://www.theguardian.com/football/ligue1football/rss"
+    },
+    {
+      "name": "The Guardian Team News",
+      "url": "https://www.theguardian.com/football/team-news/rss"
+    }
+  ],
+  "watchlist": [
+    "Arsenal",
+    "Aston Villa",
+    "Bournemouth",
+    "Brentford",
+    "Brighton",
+    "Chelsea",
+    "Crystal Palace",
+    "Everton",
+    "Fulham",
+    "Liverpool",
+    "Manchester City",
+    "Man City",
+    "Manchester United",
+    "Man United",
+    "Newcastle",
+    "Nottingham Forest",
+    "Tottenham",
+    "Spurs",
+    "West Ham",
+    "Wolves",
+    "Real Madrid",
+    "Barcelona",
+    "Atletico Madrid",
+    "Bayern Munich",
+    "Borussia Dortmund",
+    "Bayer Leverkusen",
+    "Inter Milan",
+    "AC Milan",
+    "Juventus",
+    "Napoli",
+    "PSG",
+    "Paris Saint-Germain",
+    "Benfica",
+    "Porto"
+  ],
+  "lineup_window_min": 75
+}

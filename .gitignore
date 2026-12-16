@@ -1,0 +1,42 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+*.db
+uploads/
+.pytest_cache/
+
+# football/ tools package: local data, trained models, secrets
+football/data/
+football/models/
+football/.env
+football/.venv/
+
+# Data, caches and secrets must never be committed (anywhere in the tree)
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+*.parquet
+*.feather
+*.pkl
+*.pickle
+*.csv
+!football/tests/samples/*.csv
+!football/sources/team_registry.csv
+cache/
+.cache/
+*.env
+.env.*
+!.env.example
+*_usage.json
+*.key
+*.pem
+
+# runtime files
+run.pid
+logs/
+backups/
+# local agent tooling artefacts
+.harnesskit/

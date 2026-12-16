@@ -1,0 +1,19 @@
+services:
+  db:
+    image: postgres:16
+    # Set POSTGRES_PASSWORD in .env for any deployment; "postgres" is only a local-dev fallback.
+    environment: { POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:-postgres}", POSTGRES_DB: football }
+    volumes: [pgdata:/var/lib/postgresql/data]
+  bot:
+    build: .
+    env_file: .env
+    environment: { DATABASE_URL: "postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/football" }
+    depends_on: [db]
+  dashboard:
+    build: .
+    command: ["uvicorn", "football_hunter.dashboard:app", "--host", "0.0.0.0", "--port", "8000"]
+    env_file: .env
+    environment: { DATABASE_URL: "postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/football" }
+    ports: ["8000:8000"]
+    depends_on: [db]
+volumes: { pgdata: {} }

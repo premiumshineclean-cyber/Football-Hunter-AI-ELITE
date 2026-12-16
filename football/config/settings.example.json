@@ -1,0 +1,10 @@
+{
+  "_comment": "Copy to settings.json and adjust. Staking follows the app's rules: quarter-Kelly, max 2% per pick, max 10% per day.",
+  "bankroll": 1000,
+  "currency": "EUR",
+  "min_edge": 0.02,
+  "model_weight": 0.5,
+  "devig_method": "power",
+  "leagues": ["E0", "E1", "SP1", "D1", "I1", "F1"],
+  "seasons": ["2425", "2526", "2627"]
+}
