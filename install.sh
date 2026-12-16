@@ -57,6 +57,19 @@ if [ ! -x .venv/bin/python ]; then
 else
     ok ".venv already exists (kept)"
 fi
+# A .venv made before python3-venv was installed has no pip: repair it, or rebuild it and keep the old one.
+if ! .venv/bin/python -m pip --version >/dev/null 2>&1; then
+    warn ".venv has no pip; repairing it"
+    if ! .venv/bin/python -m ensurepip --upgrade >/dev/null 2>&1; then
+        OLD=".venv.broken-$(date +%Y%m%d-%H%M%S)"
+        mv .venv "$OLD"
+        "$PY" -m venv .venv 2>/dev/null || die "could not create .venv. Run: ./install.sh --system"
+        ok "rebuilt .venv (the old one is kept as $OLD)"
+    fi
+    .venv/bin/python -m pip --version >/dev/null 2>&1 \
+        || die "pip is still missing. Run: sudo apt install -y python3-venv python3-pip   then ./install.sh again"
+    ok "pip is available in .venv"
+fi
 .venv/bin/python -m pip install --quiet --upgrade pip
 .venv/bin/python -m pip install --quiet -r requirements-dev.txt
 ok "Python dependencies installed"

@@ -40,3 +40,4 @@ logs/
 backups/
 # local agent tooling artefacts
 .harnesskit/
+.venv.broken-*/
