@@ -5,7 +5,7 @@ Pure standard library, so it runs anywhere. Every function works with decimal od
 Quick use:
     python -m tools.odds devig 2.10 3.40 3.60 --method shin
     python -m tools.odds ev 2.25 --p 0.48
-    python -m tools.odds kelly 2.25 --p 0.48 --bankroll 1000 --fraction 0.25
+    python -m tools.odds kelly 2.25 --p 0.48 --bankroll 1000 --profile conservative
 """
 
 from __future__ import annotations

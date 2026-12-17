@@ -137,6 +137,6 @@ cat <<'TXT'
   Full system (Discord bot + web app):  ./run_all.sh      logs: tail -f logs/all.log
   Web app only (no bot), local:         ./start.sh        then open http://localhost:8082/app
   Stop:                                 ./stop.sh
-  Research tools:                       cd football && ../.venv/bin/python -m tools.odds 2.10 3.40 3.60
+  Research tools:                       cd football && ../.venv/bin/python -m tools.odds devig 2.10 3.40 3.60
 TXT
 exit "$TESTS_FAILED"
