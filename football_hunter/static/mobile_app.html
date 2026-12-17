@@ -883,20 +883,20 @@ async function loadRecord(opt){opt=opt||{};const out=$('recordOut');if(!opt.sile
 async function loadBets(opt){opt=opt||{};const out=$('betOut');if(!opt.silent)out.innerHTML=skel(2,110);
   try{const d=await api('/football/v1/bet-report',{ttl:60000,force:!!opt.force});
     if(!d.bets){out.innerHTML=empty(tr(d.note)||'لا توجد رهانات مسجلة بعد.','wallet');return;}
-    const f=x=>isNum(x)?x/100:null,roi=f(d.roi_pct),clv=f(d.clv_avg_pct),open=Math.max(0,(d.bets||0)-(d.settled||0));
+    const R=(pc,fr)=>isNum(pc)?pc/100:(isNum(fr)?fr:null),roi=R(d.roi_pct,d.roi),clv=R(d.clv_avg_pct,d.clv_mean),open=isNum(d.open)?d.open:Math.max(0,(d.bets||0)-(d.settled||0));
     out.innerHTML='<div class="grid k4"><div class="card kpi"><div class="ki">'+ic('wallet')+'</div><div><small>الرهانات</small><b>'+fmtInt(d.bets)+'</b><span>محسوم '+fmtInt(d.settled)+' · مفتوح '+fmtInt(open)+'</span></div></div>'+
       '<div class="card kpi"><div class="ki">'+ic('trend')+'</div><div><small>الربح</small><b class="'+cls(d.profit)+'">'+num(d.profit)+'</b><span>من '+num(d.staked)+' مراهنة محسومة</span></div></div>'+
-      '<div class="card kpi"><div class="ki">'+ic('chart')+'</div><div><small>العائد ROI</small><b class="'+cls(roi)+'">'+spct(roi)+'</b><span>t = '+esc(d.t_stat??'—')+' · فوق 2 غالباً ليس حظاً</span></div></div>'+
+      '<div class="card kpi"><div class="ki">'+ic('chart')+'</div><div><small>العائد ROI</small><b class="'+cls(roi)+'">'+spct(roi)+'</b><span>t = '+esc(d.t_stat??d.clv_t??'—')+' · فوق 2 غالباً ليس حظاً</span></div></div>'+
       '<div class="card kpi"><div class="ki">'+ic('target')+'</div><div><small>متوسط CLV</small><b class="'+cls(clv)+'">'+spct(clv)+'</b><span>'+fmtInt(d.clv_n)+' رهان · تفوق على الإغلاق '+pct(d.clv_beat_rate)+'</span></div></div></div>'+
       (d.note?'<p class="faint">⚠️ '+esc(tr(d.note))+'</p>':'')+
       '<div class="card section"><h4>حسب الاستراتيجية</h4><div class="tw"><table class="t fit"><tr><th>الاستراتيجية</th><th>العدد</th><th>المبلغ</th><th>الربح</th><th>ROI</th></tr>'+
-      Object.entries(d.by_strategy||{}).map(([k,b])=>'<tr><td>'+esc(k)+'</td><td>'+fmtInt(b.n)+'</td><td>'+num(b.staked)+'</td><td class="'+cls(b.profit)+'">'+num(b.profit)+'</td><td class="'+cls(b.roi_pct)+'">'+spct(f(b.roi_pct))+'</td></tr>').join('')+'</table></div>'+
+      Object.entries(d.by_strategy||{}).map(([k,b])=>'<tr><td>'+esc(k)+'</td><td>'+fmtInt(b.n)+'</td><td>'+num(b.staked)+'</td><td class="'+cls(b.profit)+'">'+num(b.profit)+'</td><td class="'+cls(R(b.roi_pct,b.roi))+'">'+spct(R(b.roi_pct,b.roi))+'</td></tr>').join('')+'</table></div>'+
       '<p class="faint">CLV هو المؤشر المبكر للمهارة؛ الربح وحده متقلب في العينات الصغيرة.</p></div>';}
   catch(e){out.innerHTML=errBox(e);}}
 async function loadNews(opt){opt=opt||{};const out=$('newsOut');if(!opt.silent)out.innerHTML=skel(4,110);
   try{const d=await api('/football/v1/news-alerts?limit=60',{ttl:120000,force:!!opt.force});
     if(d.note){out.innerHTML=empty(tr(d.note),'news');return;}
-    const win=(d.lineup_window||[]).length?'<div class="card glow"><h4>'+ic('clock')+'التشكيلات قريبة</h4><div class="list tight">'+d.lineup_window.map(w=>{const m=String(w).match(/^(.*) in (-?\d+) min/);return m?'<div class="row between"><span>'+esc(m[1].replace(' v ',' – '))+'</span><span class="chip warn">'+(m[2]>60?'التشكيلة بعد ~'+esc(m[2]-60)+' د':'التشكيلة صدرت أو على وشك')+'</span></div>':'<div class="faint">'+esc(w)+'</div>';}).join('')+'</div></div>':'';
+    const win=(d.lineup_window||[]).length?'<div class="card glow"><h4>'+ic('clock')+'التشكيلات قريبة</h4><div class="list tight">'+d.lineup_window.map(w=>{let nm=null,mins=NaN;if(w&&typeof w==='object'){nm=w.match;mins=Number(w.minutes_to_kickoff);}else{const m=String(w).match(/^(.*) in (-?\d+) min/);if(m){nm=m[1];mins=Number(m[2]);}}return nm!=null&&isFinite(mins)?'<div class="row between"><span>'+esc(String(nm).replace(' v ',' – '))+'</span><span class="chip warn">'+(mins>60?'التشكيلة بعد ~'+esc(mins-60)+' د':'التشكيلة صدرت أو على وشك')+'</span></div>':'<div class="faint">'+esc(typeof w==='object'?JSON.stringify(w):w)+'</div>';}).join('')+'</div></div>':'';
     const alerts=(d.alerts||[]).map(a=>'<article class="card hover"><div class="ph"><span class="faint">📰 '+esc(a.feed)+'</span><span class="faint">'+esc(a.published||'')+'</span></div><h3 class="pt" style="margin:8px 0">'+esc(a.title)+'</h3>'+
       (a.summary?'<p class="muted pt" style="margin:0 0 8px">'+esc(a.summary)+'</p>':'')+'<div class="row">'+(a.teams||[]).map(t=>'<span class="chip">'+esc(t)+'</span>').join('')+(a.keywords||[]).map(k=>'<span class="chip warn">'+esc(k)+'</span>').join('')+'</div>'+
       (/^https?:\/\//.test(a.link||'')?'<p style="margin:10px 0 0"><a href="'+esc(a.link)+'" target="_blank" rel="noopener noreferrer">قراءة الخبر ←</a></p>':'')+'</article>').join('');
@@ -905,14 +905,17 @@ async function loadNews(opt){opt=opt||{};const out=$('newsOut');if(!opt.silent)o
   catch(e){out.innerHTML=errBox(e);}}
 
 /* ---------------- tools */
+const vEv=r=>isNum(r.ev)?r.ev:(isNum(r.edge_pct)?r.edge_pct/100:null),vFair=r=>isNum(r.p_fair)?r.p_fair:(isNum(r.p_market)?r.p_market:null),vP=r=>isNum(r.p_final)?r.p_final:(isNum(r.p_model)?r.p_model:vFair(r));
+const FLAGS={'CHECK NEWS: model and market disagree':'راجع الأخبار: النموذج والسوق مختلفان'};
 async function loadValueScan(){const box=$('valueList');box.innerHTML=skel(3,120);
   const q='div='+encodeURIComponent($('vsDiv').value)+'&bankroll='+encodeURIComponent(+$('vsBank').value||1000)+'&only_bets='+$('vsOnly').checked+'&limit=100';
-  try{const d=await api('/football/v1/value-scan?'+q,{force:true});const rows=(d.rows||[]).slice().sort((a,b)=>(b.ev??-9)-(a.ev??-9));
-    const head='<div class="row between"><span class="muted">'+(d.model?'النموذج: '+esc(d.model):'بدون نموذج: سعر Pinnacle العادل فقط')+'</span><span class="chip grey">'+fmtInt(d.count??0)+' نتيجة</span></div>';
-    box.innerHTML=rows.length?head+'<div class="list two">'+rows.map(r=>'<article class="card hover"><div class="row between"><b>'+esc(r.match)+'</b><span class="chip '+(r.stake>0?'good':'grey')+'">'+(r.stake>0?'قيمة':'بدون قيمة')+'</span></div>'+
-      '<p class="faint" style="margin:4px 0 0">'+esc(r.date||'')+' '+esc(r.time||'')+' · '+esc(r.market)+' · <b style="color:var(--text)">'+esc(SEL[r.selection]||r.selection)+'</b> · السعر من '+esc({pinnacle:'Pinnacle',average:'متوسط السوق'}[r.price_source]||r.price_source)+'</p>'+
-      edgeMeter(r.p_model??r.p_fair,r.best_odds?1/r.best_odds:null)+
-      '<div class="nums">'+n('أفضل سعر',num(r.best_odds))+n('الاحتمال العادل',pct(r.p_fair,1))+n('احتمال النموذج',pct(r.p_model,1))+n('EV','<span class="'+cls(r.ev)+'">'+spct(r.ev)+'</span>')+n('الرهان المقترح',num(r.stake))+'</div></article>').join('')+'</div>'
+  try{const d=await api('/football/v1/value-scan?'+q,{force:true});const rows=(d.rows||[]).slice().sort((a,b)=>(vEv(b)??-9)-(vEv(a)??-9));
+    const head='<div class="row between"><span class="muted">'+(d.model?'النموذج: '+esc(d.model):'بدون نموذج: الاحتمال العادل من أسعار السوق فقط')+'</span><span class="chip grey">'+fmtInt(d.count??rows.length)+' نتيجة</span></div>';
+    box.innerHTML=rows.length?head+'<div class="list two">'+rows.map(r=>'<article class="card hover"><div class="row between"><b class="pt">'+esc(r.match)+'</b><span class="chip '+(r.stake>0?'good':'grey')+'">'+(r.stake>0?'قيمة':'بدون قيمة')+'</span></div>'+
+      '<p class="faint" style="margin:4px 0 0">'+esc([r.date,r.time].filter(Boolean).join(' '))+' · '+esc(r.market)+' · <b style="color:var(--text)">'+esc(SEL[r.selection]||r.selection)+'</b> · السعر من '+esc({pinnacle:'Pinnacle',average:'متوسط السوق',avg:'متوسط السوق'}[r.price_source]||r.price_source||'—')+'</p>'+
+      (r.flag?'<p style="margin:8px 0 0"><span class="chip warn">'+esc(FLAGS[r.flag]||r.flag)+'</span></p>':'')+
+      edgeMeter(vP(r),r.best_odds?1/r.best_odds:null)+
+      '<div class="nums">'+n('أفضل سعر',num(r.best_odds))+n('احتمال السوق العادل',pct(vFair(r),1))+n('احتمال النموذج',pct(r.p_model,1))+n('القيمة EV','<span class="'+cls(vEv(r))+'">'+spct(vEv(r))+'</span>')+n('الرهان المقترح',num(r.stake))+'</div></article>').join('')+'</div>'
       :empty(tr(d.note)||'لا توجد رهانات بقيمة حالياً.','radar');}
   catch(e){box.innerHTML=errBox(e,'data-act="valuescan"');}}
 async function runCalc(){const out=$('calcOut');out.innerHTML=skel(1,160);
