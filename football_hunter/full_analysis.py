@@ -37,7 +37,7 @@ ALPHA = 0.05  # one-sided exact binomial test per team
 MIN_LIFT = 1.2  # and at least 20 % above the league's own rate
 MIN_REPEAT_HITS = 4  # a "repeated" score must have happened at least this often
 LONGSHOT_ODDS = 20.0
-MAX_FIXTURES = 40  # bounds the runtime of one press
+MAX_FIXTURES = 500  # bounds one press; a league is fitted once, so ~500 fixtures take seconds
 ORIGIN = "app"
 
 CATEGORIES = {

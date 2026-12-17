@@ -649,7 +649,7 @@ async function api(path,opt){opt=opt||{};const hit=cache.get(path);
     if(!r.ok){const det=body&&body.detail;throw Error(DETAIL[det]||(typeof det==='string'?det:'فشل تحميل البيانات ('+r.status+')'));}
     cache.set(path,{t:Date.now(),v:body});setConn('on','متصل');return body;})();
   inflight.set(path,run);try{return await run;}finally{inflight.delete(path);}}
-async function fx(day,force){const d=await api('/bridge/v1/fixtures?day='+day+'&limit=200',{ttl:60000,force:force});const rows=d.fixtures||[];state.fx[day]=rows;return rows;}
+async function fx(day,force){const d=await api('/bridge/v1/fixtures?day='+day+'&limit=500',{ttl:60000,force:force});const rows=d.fixtures||[];state.fx[day]=rows;return rows;}
 
 /* ---------------- auth */
 function showLogin(msg){$('login').classList.remove('hidden');$('loginError').textContent=msg||'';const t=$('token');t.value='';setTimeout(()=>t.focus(),60);}

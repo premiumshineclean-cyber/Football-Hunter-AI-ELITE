@@ -292,6 +292,10 @@ class FootballDataOrg(Provider):
         return out
 
 
+# 2. Bundesliga under football-data.co.uk's code, so both sources share one league and its history.
+OPENLIGADB_LEAGUE_CODES = {"BL2": "FDUK-D2"}
+
+
 class OpenLigaDB(Provider):
     """Keyless OpenLigaDB fixtures/results adapter; it does not claim live match status."""
     name = "OpenLigaDB"
@@ -357,7 +361,8 @@ class OpenLigaDB(Provider):
         return FixtureData(
             source="OpenLigaDB",
             external_id=str(match_id),
-            league_code=str(record.get("leagueShortcut") or league).upper(),
+            league_code=OPENLIGADB_LEAGUE_CODES.get(str(record.get("leagueShortcut") or league).upper(),
+                                                    str(record.get("leagueShortcut") or league).upper()),
             league_name=str(record.get("leagueName") or league.upper()),
             home=home.strip(),
             away=away.strip(),
@@ -495,10 +500,7 @@ def build_providers(settings) -> list[Provider]:
         ESPNProvider, OpenFootballProvider, OpenMatchdayProvider, StatsBombProvider
     )
     if getattr(settings, "espn_enabled", True):
-        providers.append(ESPNProvider(leagues=getattr(
-            settings, "espn_leagues",
-            "eng.1,esp.1,ger.1,ita.1,fra.1,ned.1,uefa.champions"
-        )))
+        providers.append(ESPNProvider(leagues=getattr(settings, "espn_leagues", "") or None))
     if getattr(settings, "openfootball_enabled", True):
         providers.append(OpenFootballProvider(
             files=getattr(settings, "openfootball_files", "")

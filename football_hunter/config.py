@@ -59,8 +59,10 @@ class Settings(BaseSettings):
     football_data_uk_history_seasons: int = 3
     # OpenLigaDB is a public, keyless fixture/results source.
     openligadb_enabled: bool = True
-    openligadb_leagues: str = "bl1"
+    openligadb_leagues: str = "bl1,bl2,bl3"
     openligadb_season: int = 0  # 0 = infer current season start year
+    espn_enabled: bool = True
+    espn_leagues: str = ""  # empty = built-in list: top flights, second/third tiers, cups, UEFA
     clubelo_enabled: bool = True
     news_enabled: bool = True
     odds_refresh_minutes: int = 60

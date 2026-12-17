@@ -77,7 +77,7 @@ def fixtures(day: str = "today", limit: int = 20, _: bool = Depends(authorize)):
     day_offsets = {"yesterday": -1, "today": 0, "tomorrow": 1}
     if day != "live" and day not in day_offsets:
         raise HTTPException(status_code=400, detail="day must be yesterday, today, tomorrow, or live")
-    limit = max(1, min(limit, 200))
+    limit = max(1, min(limit, 500))
     now = datetime.now(timezone.utc)
     if day == "live":
         start, end = now - timedelta(days=1), now + timedelta(days=1)
