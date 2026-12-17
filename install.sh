@@ -129,14 +129,17 @@ if [ "$TESTS" = 1 ]; then
     fi
 fi
 
-chmod +x run_all.sh start.sh stop.sh install.sh 2>/dev/null || true
+chmod +x run_all.sh start.sh stop.sh install.sh update.sh scripts/upgrade.sh 2>/dev/null || true
 trap - ERR
 printf '\n%sFootball Hunter AI ELITE is ready.%s\n' "$G$B" "$N"
 [ "$TESTS_FAILED" = 1 ] && warn "tests failed: send logs/install-tests.log so the failure can be fixed"
-cat <<'TXT'
-  Full system (Discord bot + web app):  ./run_all.sh      logs: tail -f logs/all.log
-  Web app only (no bot), local:         ./start.sh        then open http://localhost:8082/app
+# PORT in .env sets the port; empty means 8080 for the full system and 8082 for the web app alone.
+APP_PORT=$(sed -n 's/^PORT=[[:space:]]*\([0-9][0-9]*\)[[:space:]]*$/\1/p' .env | tail -1)
+cat <<TXT
+  Full system (Discord bot + web app):  ./run_all.sh      then open http://localhost:${APP_PORT:-8080}/app   logs: tail -f logs/all.log
+  Web app only (no bot), local:         ./start.sh        then open http://localhost:${APP_PORT:-8082}/app
   Stop:                                 ./stop.sh
+  Update to the newest version:         ./update.sh
   Research tools:                       cd football && ../.venv/bin/python -m tools.odds devig 2.10 3.40 3.60
 TXT
 exit "$TESTS_FAILED"
