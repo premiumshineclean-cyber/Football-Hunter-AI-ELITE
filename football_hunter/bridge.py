@@ -74,14 +74,15 @@ def status(_: bool = Depends(authorize)):
 
 @app.get("/bridge/v1/fixtures")
 def fixtures(day: str = "today", limit: int = 20, _: bool = Depends(authorize)):
-    if day not in {"today", "tomorrow", "live"}:
-        raise HTTPException(status_code=400, detail="day must be today, tomorrow, or live")
-    limit = max(1, min(limit, 50))
+    day_offsets = {"yesterday": -1, "today": 0, "tomorrow": 1}
+    if day != "live" and day not in day_offsets:
+        raise HTTPException(status_code=400, detail="day must be yesterday, today, tomorrow, or live")
+    limit = max(1, min(limit, 200))
     now = datetime.now(timezone.utc)
     if day == "live":
         start, end = now - timedelta(days=1), now + timedelta(days=1)
     else:
-        start, end = S.amsterdam_day_bounds(now, 0 if day == "today" else 1)
+        start, end = S.amsterdam_day_bounds(now, day_offsets[day])
     with session_scope() as db:
         rows = S.fixtures_between(db, start, end)
         if day == "live":

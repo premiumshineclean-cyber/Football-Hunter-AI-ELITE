@@ -33,14 +33,14 @@ paths:
   /bridge/v1/fixtures:
     get:
       operationId: listFixtures
-      summary: List today's, tomorrow's, or live fixtures
+      summary: List yesterday's, today's, tomorrow's, or live fixtures
       parameters:
         - in: query
           name: day
-          schema: { type: string, enum: [today, tomorrow, live], default: today }
+          schema: { type: string, enum: [yesterday, today, tomorrow, live], default: today }
         - in: query
           name: limit
-          schema: { type: integer, minimum: 1, maximum: 50, default: 20 }
+          schema: { type: integer, minimum: 1, maximum: 200, default: 20 }
       responses:
         "200":
           description: Fixtures
