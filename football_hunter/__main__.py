@@ -323,6 +323,15 @@ class FootballHunter(commands.Bot):
     async def before_daily_ucl_cards(self):
         await self.wait_until_ready()
 
+def bridge_port() -> int:
+    """The web server port: PORT from the environment, 8080 when unset or empty.
+
+    .env.example ships an empty "PORT=", and dotenv passes it on as "", so a plain
+    int(os.getenv("PORT", "8080")) crashed the bot on a fresh .env.
+    """
+    return int(os.getenv("PORT", "").strip() or "8080")
+
+
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
@@ -336,7 +345,7 @@ def main():
 
     if os.getenv("BRIDGE_API_TOKEN", "").strip() or page_enabled():
         import uvicorn
-        port = int(os.getenv("PORT", "8080"))
+        port = bridge_port()
         thread = threading.Thread(target=uvicorn.run, args=("football_hunter.bridge:app",), kwargs={"host": "0.0.0.0", "port": port, "log_level": "warning"}, daemon=True, name="football-hunter-bridge")
         thread.start()
         log.info("Authenticated Custom GPT bridge starting on port %s", port)
