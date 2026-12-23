@@ -924,7 +924,10 @@ def predict_fixture(s: Session, fx: D.Fixture) -> dict | None:
     are then corrected by the calibration learned walk-forward from stored results.
     """
     kickoff = _utc(fx.kickoff)
-    now = datetime.now(timezone.utc)
+    # One "now" per session: every upcoming fixture of a league is rated as of the same moment,
+    # so a league is fitted once per press. A fresh clock on each call made every cache key
+    # unique and refitted the league for every fixture.
+    now = s.info.setdefault("prediction_now", datetime.now(timezone.utc))
     prediction_as_of = min(kickoff, now)
     cache = s.info.setdefault("ratings_by_league", {})
     cache_key = (fx.league_id, prediction_as_of)

@@ -6,9 +6,10 @@ OpenFootball dates may not include a verified kickoff time.
 """
 from __future__ import annotations
 
+import asyncio
 import csv
 import io
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 from football_hunter.data.providers import Provider, FixtureData
@@ -56,47 +57,118 @@ class OpenSourcesProvider(Provider):
         return True
 
 
+# ESPN league slugs: one free scoreboard request per league covers the whole window. Beyond the
+# big five this reaches the second and third tiers ESPN publishes, so lower-division fixtures
+# get into the analysis too. A slug ESPN does not know answers 400/404: that league is skipped
+# without a retry and the others still load. ESPN_LEAGUES in .env replaces the list.
+ESPN_DEFAULT_LEAGUES = ",".join((
+    "eng.1,eng.2,eng.3,eng.4,eng.5",  # Premier League, Championship, League One, League Two, National League
+    "esp.1,esp.2,ger.1,ger.2,ger.3,ita.1,ita.2,fra.1,fra.2",
+    "ned.1,ned.2,sco.1,sco.2,sco.3,sco.4",
+    "por.1,bel.1,tur.1,gre.1,aut.1,sui.1,den.1,nor.1,swe.1,irl.1",
+    "usa.1,mex.1,bra.1,arg.1,jpn.1,ksa.1,aus.1,chn.1",
+    "uefa.champions,uefa.europa,uefa.europa.conf",
+    "eng.fa,eng.league_cup,esp.copa_del_rey,ger.dfb_pokal,ita.coppa_italia,fra.coupe_de_france,ned.cup",
+))
+ESPN_CONCURRENCY = 6  # requests in flight at once: polite to ESPN, a full refresh in seconds
+
+# ESPN slug -> the league code the other sources store, so one match from several sources lands
+# in one league: it is grouped once, and the model rates it on football-data.co.uk's history.
+# Slugs not listed keep their own code.
+ESPN_LEAGUE_CODES = {
+    "eng.1": "PL", "eng.2": "ELC", "eng.3": "FDUK-E2", "eng.4": "FDUK-E3", "eng.5": "FDUK-EC",
+    "esp.1": "PD", "esp.2": "FDUK-SP2", "ger.1": "BL1", "ger.2": "FDUK-D2", "ger.3": "BL3",
+    "ita.1": "SA", "ita.2": "FDUK-I2", "fra.1": "FL1", "fra.2": "FDUK-F2", "ned.1": "DED",
+    "sco.1": "FDUK-SC0", "sco.2": "FDUK-SC1", "sco.3": "FDUK-SC2", "sco.4": "FDUK-SC3",
+    "por.1": "PPL", "bel.1": "FDUK-B1", "tur.1": "FDUK-T1", "gre.1": "FDUK-G1", "bra.1": "BSA",
+    "aut.1": "FDUK-AUT", "sui.1": "FDUK-SWZ", "den.1": "FDUK-DNK", "nor.1": "FDUK-NOR",
+    "swe.1": "FDUK-SWE", "irl.1": "FDUK-IRL", "usa.1": "FDUK-USA", "mex.1": "FDUK-MEX",
+    "arg.1": "FDUK-ARG", "jpn.1": "FDUK-JPN", "chn.1": "FDUK-CHN", "uefa.champions": "CL",
+}
+
+
+def espn_status(status: Any) -> str:
+    """ESPN status object -> the app's statuses. Stored raw ("STATUS_FULL_TIME"), an ESPN match
+    was neither SCHEDULED nor FINISHED: never analysed, and its result never counted."""
+    kind = status.get("type") if isinstance(status, dict) else None
+    kind = kind if isinstance(kind, dict) else {}
+    name = str(kind.get("name") or "").upper()
+    state = str(kind.get("state") or "").lower()
+    if "POSTPONED" in name:
+        return "POSTPONED"
+    if "CANCEL" in name:
+        return "CANCELLED"
+    if "ABANDON" in name or "SUSPEND" in name:
+        return "SUSPENDED"
+    if kind.get("completed") is True or name.startswith("STATUS_FINAL") or name == "STATUS_FULL_TIME":
+        return "FINISHED"
+    if "HALFTIME" in name:
+        return "PAUSED"
+    if state == "in":
+        return "IN_PLAY"
+    if state == "post":
+        return "SUSPENDED"  # over but not completed: never offer it as upcoming
+    return "SCHEDULED"
+
+
 class ESPNProvider(OpenSourcesProvider):
     name = "ESPN"
     base_reliability = 0.78
 
-    def __init__(self, leagues: str = "eng.1,esp.1,ger.1,ita.1,fra.1,ned.1,uefa.champions", **kwargs):
+    def __init__(self, leagues: str | None = None, **kwargs):
         super().__init__(**kwargs)
-        self.leagues = [x.strip() for x in leagues.split(",") if x.strip()]
+        self.leagues = [x.strip() for x in (leagues or ESPN_DEFAULT_LEAGUES).split(",") if x.strip()]
 
     async def fixtures(self, date_from: datetime, date_to: datetime) -> list[FixtureData]:
-        output = []
-        for league in self.leagues:
+        # Without "dates" ESPN answers with the current day only, so a ten-day window yielded
+        # today's matches and nothing else. ESPN counts US calendar days: a day of margin on
+        # each side, then the exact window in _parse.
+        dates = f"{date_from - timedelta(days=1):%Y%m%d}-{date_to + timedelta(days=1):%Y%m%d}"
+        gate = asyncio.Semaphore(ESPN_CONCURRENCY)
+
+        async def league_rows(league: str) -> list[FixtureData] | None:
             url = f"https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/scoreboard"
             try:
-                payload = await self._get(url, ttl=180)
-                events = payload.get("events", []) if isinstance(payload, dict) else []
-                for event in events:
-                    comp = (event.get("competitions") or [{}])[0]
-                    competitors = comp.get("competitors", [])
-                    home: dict = next((x for x in competitors if x.get("homeAway") == "home"), {})
-                    away: dict = next((x for x in competitors if x.get("homeAway") == "away"), {})
-                    kickoff = _dt(event.get("date"))
-                    if not kickoff or not home.get("team") or not away.get("team"):
-                        continue
-                    if not _inside(kickoff, date_from, date_to):
-                        continue
-                    status = ((event.get("status") or {}).get("type") or {}).get("name", "SCHEDULED")
-                    output.append(FixtureData(
-                        source=self.name,
-                        external_id=str(event.get("id", "")),
-                        league_code=league,
-                        league_name=(payload.get("leagues") or [{}])[0].get("name", league),
-                        home=home["team"].get("displayName", "Unknown"),
-                        away=away["team"].get("displayName", "Unknown"),
-                        kickoff=kickoff,
-                        status=status,
-                        home_goals=_int(home.get("score")),
-                        away_goals=_int(away.get("score")),
-                        fetched_at=datetime.now(timezone.utc),
-                    ))
+                async with gate:
+                    payload = await self._get(url, params={"dates": dates}, ttl=180)
+                return self._parse(league, payload, date_from, date_to)
             except Exception:
+                return None
+
+        results = await asyncio.gather(*(league_rows(x) for x in self.leagues))
+        if any(rows is not None for rows in results):
+            self.last_error = None  # a few leagues unknown to ESPN is not an outage
+        return [row for rows in results if rows for row in rows]
+
+    def _parse(self, league: str, payload: Any, date_from: datetime, date_to: datetime) -> list[FixtureData]:
+        output = []
+        events = payload.get("events", []) if isinstance(payload, dict) else []
+        for event in events:
+            comp = (event.get("competitions") or [{}])[0]
+            competitors = comp.get("competitors", [])
+            home: dict = next((x for x in competitors if x.get("homeAway") == "home"), {})
+            away: dict = next((x for x in competitors if x.get("homeAway") == "away"), {})
+            kickoff = _dt(event.get("date"))
+            if not kickoff or not home.get("team") or not away.get("team"):
                 continue
+            if not _inside(kickoff, date_from, date_to):
+                continue
+            status = espn_status(event.get("status"))
+            # ESPN shows 0-0 before kick-off; only a started match has a score.
+            played = status in ("FINISHED", "IN_PLAY", "PAUSED", "SUSPENDED")
+            output.append(FixtureData(
+                source=self.name,
+                external_id=str(event.get("id", "")),
+                league_code=ESPN_LEAGUE_CODES.get(league, league),
+                league_name=(payload.get("leagues") or [{}])[0].get("name", league),
+                home=home["team"].get("displayName", "Unknown"),
+                away=away["team"].get("displayName", "Unknown"),
+                kickoff=kickoff,
+                status=status,
+                home_goals=_int(home.get("score")) if played else None,
+                away_goals=_int(away.get("score")) if played else None,
+                fetched_at=datetime.now(timezone.utc),
+            ))
         return output
 
 

@@ -7,10 +7,14 @@ This repository contains only the Discord Arabic-first football research and ana
 ```bash
 ./install.sh            # بيئة Python + المكتبات + .env + قاعدة البيانات + الاختبارات
 ./install.sh --system   # نفس الشيء مع تثبيت tesseract لقراءة صور التذاكر (يحتاج sudo)
-./run_all.sh            # تشغيل البوت والتطبيق
-./start.sh              # التطبيق فقط على http://localhost:8082/app
+./run_all.sh            # تشغيل البوت والتطبيق (المنفذ PORT من .env، وإلا 8080)
+./start.sh              # التطبيق فقط على http://localhost:8082/app (أو PORT من .env)
 ./stop.sh               # إيقاف
+./update.sh             # تحديث لآخر نسخة من GitHub وإعادة التشغيل، مع رجوع تلقائي إذا فشل التشغيل
 ```
+
+تثبيت جاء من ملف ZIP (بدون `.git`) يتحول مرة واحدة إلى نسخة git مع الحفاظ على `.env` وقاعدة البيانات والسجلات:
+`bash <نسخة جديدة>/scripts/upgrade.sh ~/Football-Hunter-AI-ELITE`، وبعدها يكفي `./update.sh`.
 
 ## الجديد (ديسمبر 2026)
 

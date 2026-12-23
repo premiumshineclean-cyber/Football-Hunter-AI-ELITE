@@ -13,7 +13,7 @@ from fastapi.responses import HTMLResponse, JSONResponse, Response
 router = APIRouter()
 
 STATIC = Path(__file__).resolve().parent / "static"
-SHELL_VERSION = "mo-football-shell-v3"
+SHELL_VERSION = "mo-football-shell-v4"
 PAGE_HEADERS = {
     "Cache-Control": "no-store",
     "X-Content-Type-Options": "nosniff",
